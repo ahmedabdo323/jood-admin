@@ -16,6 +16,8 @@ import {
   PieChartOutlined,
   UserOutlined,
   CommentOutlined,
+  LinkOutlined,
+  DollarOutlined,
 } from "@ant-design/icons";
 import { useLocale } from "@/providers/locale-provider";
 
@@ -59,6 +61,10 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/donors/current",
     "/comments",
     "/ratings",
+    "/affiliate/coordinators",
+    "/affiliate/current-links",
+    "/affiliate/archived-links",
+    "/affiliate/coordinator-donations",
   ];
 
   const menuItems = [
@@ -219,6 +225,33 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
         },
       ],
     },
+    {
+      key: "ad-links-menu",
+      icon: <LinkOutlined />,
+      label: t("sidebar.adLinks"),
+      children: [
+        {
+          key: "/affiliate/coordinators",
+          icon: <UserOutlined />,
+          label: t("sidebar.adLinksCoordinators"),
+        },
+        {
+          key: "/affiliate/current-links",
+          icon: <LinkOutlined />,
+          label: t("sidebar.adLinksCurrent"),
+        },
+        {
+          key: "/affiliate/archived-links",
+          icon: <LinkOutlined />,
+          label: t("sidebar.adLinksArchived"),
+        },
+        {
+          key: "/affiliate/coordinator-donations",
+          icon: <DollarOutlined />,
+          label: t("sidebar.adLinksCoordinatorDonations"),
+        },
+      ],
+    },
   ];
 
   const selectedKey =
@@ -300,6 +333,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             "donations-menu",
             "transfers-menu",
             "feedback-menu",
+            "ad-links-menu",
           ]}
           onClick={({ key }) => {
             if (typeof key === "string" && key.startsWith("/")) {
@@ -310,8 +344,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             borderInlineEnd: 0,
             paddingTop: 8,
             background: "transparent",
-          paddingBottom: "50px"
-
+            paddingBottom: "50px",
           }}
           items={menuItems}
         />
