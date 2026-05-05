@@ -1,0 +1,24 @@
+---
+description: Reduce token usage across all AI interactions in this project
+alwaysApply: true
+---
+
+# Token Efficiency
+
+## Response Style
+- Be concise. Skip narration, filler, and restating the question.
+- Never echo back large blocks of unchanged code. Only show the changed lines with minimal surrounding context.
+- When editing, use the smallest possible diff — not a full file rewrite.
+
+## Context Discipline
+- Do NOT read or index `node_modules/`, `.next/`, lockfiles, or `public/assets/`.
+- Prefer targeted file reads (specific line ranges) over reading entire files when only a small section is relevant.
+- When exploring, use Grep/Glob with tight patterns before falling back to broad searches.
+
+## Code Output
+- Omit obvious comments (e.g. "// import X", "// return result").
+- Do not generate placeholder or boilerplate unless explicitly asked.
+- Prefer editing existing files over creating new ones.
+
+## Locale Provider
+- `providers/locale-provider.tsx` is large (800+ lines). Only read or edit the specific key range needed — never ingest the whole file for a small translation change.

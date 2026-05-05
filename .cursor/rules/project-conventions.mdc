@@ -1,0 +1,21 @@
+---
+description: jood-admin project conventions and structure
+alwaysApply: true
+---
+
+# Project Conventions
+
+## Stack
+- Next.js 14 App Router, TypeScript, Ant Design 5, RTL (Arabic primary)
+- Locale: `providers/locale-provider.tsx` (EN + AR keys via `useLocale` / `t()`)
+
+## File Layout
+- Pages: `app/(app)/<section>/page.tsx`
+- Components: `components/<section>/` with `index.ts` barrel exports
+- Mock data: `lib/<section>-mock.ts`
+- Shared layout: `components/layout/`
+
+## Patterns
+- Forms use Ant `Form` + `App.useApp().message` for feedback
+- Breadcrumbs via `<PageBreadcrumb>` from `components/layout`
+- New locale keys go in both `en` and `ar` objects in `locale-provider.tsx`

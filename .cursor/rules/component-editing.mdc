@@ -1,0 +1,12 @@
+---
+description: Guidelines for editing React/TSX components efficiently
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# Component Editing
+
+- Read only the component being edited, not its entire parent tree.
+- When adding a new page, reuse existing patterns (copy the closest sibling page structure).
+- Keep imports minimal — prefer existing shared components from `components/layout` and section barrels.
+- After edits, run `npx tsc --noEmit` to verify — do not read unrelated files to "double check."
