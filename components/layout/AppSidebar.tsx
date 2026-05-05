@@ -20,6 +20,8 @@ import {
   DollarOutlined,
   SettingOutlined,
   MailOutlined,
+  GlobalOutlined,
+  UnorderedListOutlined,
 } from "@ant-design/icons";
 import { useLocale } from "@/providers/locale-provider";
 
@@ -67,6 +69,12 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/affiliate/current-links",
     "/affiliate/archived-links",
     "/affiliate/coordinator-donations",
+    "/news",
+    "/news/categories",
+    "/website/pages",
+    "/website/home-elements",
+    "/website/main-statistics",
+    "/website/popups",
     "/correspondence/bulk-message",
     "/correspondence/custom-message",
     "/correspondence/store-service-points",
@@ -268,6 +276,44 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
       ],
     },
     {
+      key: "website-menu",
+      icon: <GlobalOutlined />,
+      label: t("sidebar.website"),
+      children: [
+        {
+          key: "website-news-menu",
+          icon: <UnorderedListOutlined />,
+          label: t("sidebar.news"),
+          children: [
+            {
+              key: "/news",
+              label: t("sidebar.newsList"),
+            },
+            {
+              key: "/news/categories",
+              label: t("sidebar.newsCategories"),
+            },
+          ],
+        },
+        {
+          key: "/website/pages",
+          label: t("sidebar.websitePages"),
+        },
+        {
+          key: "/website/home-elements",
+          label: t("sidebar.homeElements"),
+        },
+        {
+          key: "/website/main-statistics",
+          label: t("sidebar.mainStatistics"),
+        },
+        {
+          key: "/website/popups",
+          label: t("sidebar.popupWindows"),
+        },
+      ],
+    },
+    {
       key: "/settings",
       icon: <SettingOutlined />,
       label: t("sidebar.settings"),
@@ -377,6 +423,8 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             "transfers-menu",
             "feedback-menu",
             "ad-links-menu",
+            "website-menu",
+            "website-news-menu",
             "correspondence-menu",
           ]}
           onClick={({ key }) => {
