@@ -19,6 +19,7 @@ import {
   LinkOutlined,
   DollarOutlined,
   SettingOutlined,
+  MailOutlined,
 } from "@ant-design/icons";
 import { useLocale } from "@/providers/locale-provider";
 
@@ -66,6 +67,10 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/affiliate/current-links",
     "/affiliate/archived-links",
     "/affiliate/coordinator-donations",
+    "/correspondence/bulk-message",
+    "/correspondence/custom-message",
+    "/correspondence/store-service-points",
+    "/correspondence/history",
     "/settings/general",
     "/settings/service-integration",
     "/settings/payment-methods",
@@ -267,6 +272,29 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
       icon: <SettingOutlined />,
       label: t("sidebar.settings"),
     },
+    {
+      key: "correspondence-menu",
+      icon: <MailOutlined />,
+      label: t("sidebar.correspondence"),
+      children: [
+        {
+          key: "/correspondence/bulk-message",
+          label: t("sidebar.correspondenceBulkMessage"),
+        },
+        {
+          key: "/correspondence/custom-message",
+          label: t("sidebar.correspondenceCustomMessage"),
+        },
+        {
+          key: "/correspondence/store-service-points",
+          label: t("sidebar.correspondenceStoreServicePoints"),
+        },
+        {
+          key: "/correspondence/history",
+          label: t("sidebar.correspondenceHistory"),
+        },
+      ],
+    },
   ];
 
   const selectedKey =
@@ -349,6 +377,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             "transfers-menu",
             "feedback-menu",
             "ad-links-menu",
+            "correspondence-menu",
           ]}
           onClick={({ key }) => {
             if (typeof key === "string" && key.startsWith("/")) {
