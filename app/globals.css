@@ -48,3 +48,23 @@ html[dir="rtl"] {
 .project-donations-table .ant-table-tbody > tr:nth-child(even) > td {
   background: #fafafa;
 }
+
+/* Maintenance settings — Quill (RTL-friendly) */
+.maintenance-quill-wrap .ql-toolbar.ql-snow {
+  border-radius: 8px 8px 0 0;
+  font-family: inherit;
+}
+.maintenance-quill-wrap .ql-container.ql-snow {
+  border-radius: 0 0 8px 8px;
+  font-family: inherit;
+}
+.maintenance-quill-wrap .ql-editor {
+  min-height: 220px;
+}
+html[dir="rtl"] .maintenance-quill-wrap .ql-editor {
+  text-align: right;
+}
+html[dir="rtl"] .maintenance-quill-wrap .ql-editor.ql-blank::before {
+  right: 15px;
+  left: auto;
+}

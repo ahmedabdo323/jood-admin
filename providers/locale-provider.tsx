@@ -96,6 +96,159 @@ const translations: Record<Locale, Record<string, string>> = {
     "sidebar.adLinksCurrent": "Current Links",
     "sidebar.adLinksArchived": "Archived Links",
     "sidebar.adLinksCoordinatorDonations": "Coordinator link donations",
+    "sidebar.settings": "Settings",
+
+    "settings.subtitle": "Manage platform configuration and integrations",
+    "settings.breadcrumb.general": "General settings",
+    "settings.comingSoon": "This section will be available soon.",
+    "settings.cards.general": "General settings",
+    "settings.cards.serviceIntegration": "Service integration settings",
+    "settings.cards.paymentMethods": "Control payment methods",
+    "settings.cards.seo": "SEO settings",
+    "settings.cards.donationSuccess": "Donation success page controls",
+    "settings.cards.products": "Product settings",
+    "settings.cards.shipping": "Shipping settings",
+    "settings.cards.messages": "Message controls",
+    "settings.cards.maintenance": "Maintenance mode",
+    "settings.cards.sitemap": "SiteMap",
+    "settings.general.placeholder": "General settings content will go here.",
+    "settings.general.editTitle": "Edit settings",
+    "settings.general.breadcrumbEdit": "Edit settings",
+    "settings.general.storeName": "New experimental store",
+    "settings.general.licenseNumber": "License number: {n}",
+    "settings.general.sectionGeneral": "General settings",
+    "settings.general.sectionProjects": "Project settings",
+    "settings.general.sectionDonations": "Donation settings",
+    "settings.general.upload": "Upload",
+    "settings.general.saved": "Settings saved successfully",
+    "settings.general.fields.hideQuickDonationIcon": "Hide quick donation icon",
+    "settings.general.fields.showNameEmailRegistration":
+      "Show name and email in account registration",
+    "settings.general.fields.nameMandatoryRegistration":
+      "Name is mandatory during registration",
+    "settings.general.fields.stopQuickDonation": "Stop quick donation",
+    "settings.general.fields.whatsappChatIcon": "WhatsApp chat icon",
+    "settings.general.fields.showApplePayMessage":
+      "Show Apple Pay message on the site",
+    "settings.general.fields.hideCountriesStore":
+      "Hide list of countries from the store",
+    "settings.general.fields.hideBankAccountsReceipt":
+      "Hide list of bank accounts from donation receipt",
+    "settings.general.fields.stopInternationalMessages":
+      "Stop sending international messages",
+    "settings.general.fields.mobileAlertNewCampaign":
+      "Mobile alert for a new campaign",
+    "settings.general.fields.emailAlertNewCampaign":
+      "Email alert for a new campaign",
+    "settings.general.fields.searchInProjects": "Ability to search in projects",
+    "settings.general.fields.addComment": "Ability to add a comment",
+    "settings.general.fields.hideAddButtonProject":
+      "Hide the add button from the project page",
+    "settings.general.fields.projectCompletionImage":
+      "Project completion image",
+    "settings.general.fields.minTotalDonations": "Minimum total donations",
+    "settings.general.fields.minQuickDonation": "Minimum quick donation",
+
+    "settings.tabs.general": "Settings",
+    "settings.tabs.connectServices": "Connect services",
+    "settings.serviceIntegration.fields.googleAnalyticsId":
+      "Google Analytics ID",
+    "settings.serviceIntegration.fields.chatCode": "Chat code",
+    "settings.serviceIntegration.fields.whatsappScript": "WhatsApp script",
+    "settings.serviceIntegration.fields.gtmHead": "Google Tag Manager (head)",
+    "settings.serviceIntegration.fields.gtmBody": "Google Tag Manager (body)",
+    "settings.serviceIntegration.fields.facebookPixelId": "Facebook Pixel ID",
+    "settings.serviceIntegration.fields.facebookCatalogLink":
+      "Facebook catalog link",
+    "settings.serviceIntegration.fields.metaCapiToken":
+      "Meta CAPI access token",
+    "settings.serviceIntegration.fields.twitterWebsiteTag":
+      "Twitter website tag",
+    "settings.serviceIntegration.fields.webEngageSdk": "WebEngage SDK",
+    "settings.serviceIntegration.fields.clarityProjectId": "Clarity project ID",
+    "settings.serviceIntegration.fields.hotjarScriptHeader":
+      "Hotjar script (header)",
+    "settings.serviceIntegration.fields.snapchatPixelId": "Snapchat Pixel ID",
+    "settings.serviceIntegration.fields.snapchatCatalogLink":
+      "Snapchat catalog link",
+    "settings.serviceIntegration.fields.tiktokPixelId": "TikTok Pixel ID",
+    "settings.serviceIntegration.fields.tiktokCatalogLink":
+      "TikTok catalog link",
+    "settings.serviceIntegration.fields.tiktokCapiToken":
+      "TikTok CAPI access token",
+    "settings.serviceIntegration.placeholder.webEngage":
+      "YOUR_WEBENGAGE_LICENSE_CODE",
+    "settings.serviceIntegration.placeholder.clarity":
+      "YOUR_CLARITY_PROJECT_ID",
+    "settings.serviceIntegration.extract": "Extract",
+    "settings.serviceIntegration.requestCatalogLink": "Request catalog link",
+    "settings.serviceIntegration.snapDisconnect": "Disconnect Snapchat",
+
+    "settings.tabs.paymentMethods": "Payment methods",
+    "settings.paymentMethods.sectionTitle": "Control payment methods",
+    "settings.paymentMethods.fields.creditCard": "Credit card",
+    "settings.paymentMethods.fields.bankTransfer": "Bank transfer",
+
+    "settings.tabs.seo": "SEO",
+    "settings.seo.sectionTitle": "SEO settings",
+    "settings.seo.fields.title": "SEO Title",
+    "settings.seo.fields.keywords": "SEO Keywords",
+    "settings.seo.fields.keywordsHint": "(Separate each word with a comma)",
+    "settings.seo.fields.description": "SEO Description",
+
+    "settings.tabs.donationSuccess": "Success page",
+    "settings.donationSuccess.sectionTitle": "Suggested projects",
+    "settings.donationSuccess.fields.suggestedProjects": "Suggested projects",
+    "settings.donationSuccess.placeholder":
+      "Select projects to show after donation",
+    "settings.donationSuccess.projectOptions.wessal": "Wessal Khair",
+    "settings.donationSuccess.projectOptions.mosques":
+      "Upholding God's mosques",
+    "settings.donationSuccess.projectOptions.ramadan":
+      "Ramadan brings us together",
+    "settings.donationSuccess.projectOptions.distress_relief":
+      "Distress relief project (Eid campaign)",
+    "settings.donationSuccess.projectOptions.orphan_joy": "Orphan's joy",
+    "settings.donationSuccess.projectOptions.orphan_housing":
+      "First orphan housing project",
+    "settings.donationSuccess.projectOptions.training_center":
+      "Support for training and rehabilitation center",
+    "settings.donationSuccess.projectOptions.mushafs_1000": "1000 Mushafs",
+
+    "settings.tabs.maintenance": "Maintenance",
+    "settings.maintenance.pageTitle": "Maintenance mode",
+    "settings.maintenance.description":
+      "When maintenance mode is on, only the admin panel is available. Store visitors will see the maintenance page.",
+    "settings.maintenance.fields.enabled": "Enable maintenance mode",
+    "settings.maintenance.fields.title": "Main maintenance title",
+    "settings.maintenance.fields.message": "Maintenance message",
+    "settings.maintenance.defaults.title": "Maintenance mode",
+    "settings.maintenance.defaults.messageHtml":
+      "<p>Sorry, the store is under maintenance… Thank you for visiting.</p>",
+
+    "settings.tabs.messages": "Message controls",
+    "settings.messages.pageTitle": "Message controls",
+    "settings.messages.searchLabel": "Search:",
+    "settings.messages.searchPlaceholder": "Search messages",
+    "settings.messages.exportExcel": "Excel",
+    "settings.messages.show": "Show",
+    "settings.messages.table.name": "Message name",
+    "settings.messages.table.status": "Status",
+    "settings.messages.table.options": "Options",
+    "settings.messages.status.active": "Active",
+    "settings.messages.status.inactive": "Inactive",
+    "settings.messages.pause": "Pause",
+    "settings.messages.paginationTotal":
+      "Showing {from} to {to} of {total} entries",
+    "settings.sitemap.pageTitle": "Generate sitemap files",
+    "settings.sitemap.breadcrumb": "Sitemap",
+    "settings.sitemap.rows.news": "Articles and news sitemap",
+    "settings.sitemap.rows.projects": "Current projects sitemap",
+    "settings.sitemap.rows.pages": "Website pages sitemap",
+    "settings.sitemap.buttons.pending": "In progress....",
+    "settings.sitemap.buttons.createFile": "Create file",
+    "settings.sitemap.pending": "This task is not connected yet.",
+    "settings.sitemap.created": "Sitemap file created successfully.",
 
     "transfers.title": "Transfers List",
     "transfers.subtitle": "View and manage transfers",
@@ -830,6 +983,154 @@ const translations: Record<Locale, Record<string, string>> = {
     "sidebar.adLinksCurrent": "الروابط الحالية",
     "sidebar.adLinksArchived": "الروابط المؤرشفة",
     "sidebar.adLinksCoordinatorDonations": "تبرعات روابط المنسقين",
+    "sidebar.settings": "الإعدادات",
+
+    "settings.subtitle": "إدارة إعدادات المنصة والربط",
+    "settings.breadcrumb.general": "إعدادات عامة",
+    "settings.comingSoon": "سيتم تفعيل هذا القسم لاحقاً.",
+    "settings.cards.general": "إعدادات عامة",
+    "settings.cards.serviceIntegration": "إعدادات ربط الخدمات",
+    "settings.cards.paymentMethods": "التحكم في طرق الدفع",
+    "settings.cards.seo": "إعدادات SEO",
+    "settings.cards.donationSuccess": "التحكم في صفحة نجاح التبرع",
+    "settings.cards.products": "إعدادات المنتجات",
+    "settings.cards.shipping": "إعدادات الشحن",
+    "settings.cards.messages": "التحكم في الرسائل",
+    "settings.cards.maintenance": "وضع الصيانة",
+    "settings.cards.sitemap": "SiteMap",
+    "settings.general.placeholder": "سيتم إضافة محتوى الإعدادات العامة هنا.",
+    "settings.general.editTitle": "تعديل الإعدادات",
+    "settings.general.breadcrumbEdit": "تعديل الإعدادات",
+    "settings.general.storeName": "متجر جديد تجريبي",
+    "settings.general.licenseNumber": "رقم الترخيص : {n}",
+    "settings.general.sectionGeneral": "اعدادات عامة",
+    "settings.general.sectionProjects": "اعدادات المشروعات",
+    "settings.general.sectionDonations": "اعدادات التبرعات",
+    "settings.general.upload": "تحميل",
+    "settings.general.saved": "تم حفظ الإعدادات بنجاح",
+    "settings.general.fields.hideQuickDonationIcon":
+      "اخفاء ايقونة التبرع السريع",
+    "settings.general.fields.showNameEmailRegistration":
+      "عرض الاسم و الايميل في تسجيل الحساب",
+    "settings.general.fields.nameMandatoryRegistration":
+      "الاسم اجباري عند التسجيل",
+    "settings.general.fields.stopQuickDonation": "ايقاف التبرع السريع",
+    "settings.general.fields.whatsappChatIcon": "ايقونة محادثة الواتس اب",
+    "settings.general.fields.showApplePayMessage": "عرض رسالة ابل بي في الموقع",
+    "settings.general.fields.hideCountriesStore": "اخفاء قائمة الدول من المتجر",
+    "settings.general.fields.hideBankAccountsReceipt":
+      "اخفاء قائمة الحسابات البنكية من ايصال التبرع",
+    "settings.general.fields.stopInternationalMessages":
+      "ايقاف ارسال الرسائل الدولية",
+    "settings.general.fields.mobileAlertNewCampaign":
+      "تنبيه بالجوال بحملة جديدة",
+    "settings.general.fields.emailAlertNewCampaign":
+      "تنبيه بالبريد بحملة جديدة",
+    "settings.general.fields.searchInProjects": "امكانية البحث في المشروعات",
+    "settings.general.fields.addComment": "امكانية اضافة تعليق",
+    "settings.general.fields.hideAddButtonProject":
+      "اخفاء زر الاضافة من صفحة المشروع",
+    "settings.general.fields.projectCompletionImage": "صورة اكتمال المشروع",
+    "settings.general.fields.minTotalDonations": "الحد الادنى لاجمالي التبرعات",
+    "settings.general.fields.minQuickDonation": "الحد الادنى للتبرع السريع",
+
+    "settings.tabs.general": "اعدادات",
+    "settings.tabs.connectServices": "ربط الخدمات",
+    "settings.serviceIntegration.fields.googleAnalyticsId":
+      "معرف احصائيات جوجل",
+    "settings.serviceIntegration.fields.chatCode": "كود المحادثات",
+    "settings.serviceIntegration.fields.whatsappScript": "Whatsapp Script",
+    "settings.serviceIntegration.fields.gtmHead": "Google Tag Manager Head",
+    "settings.serviceIntegration.fields.gtmBody": "Google Tag Manager Body",
+    "settings.serviceIntegration.fields.facebookPixelId": "Facebook Pixel Id",
+    "settings.serviceIntegration.fields.facebookCatalogLink":
+      "Facebook Catalog Link",
+    "settings.serviceIntegration.fields.metaCapiToken":
+      "Meta CAPI Access Token",
+    "settings.serviceIntegration.fields.twitterWebsiteTag":
+      "Twitter Website Tag",
+    "settings.serviceIntegration.fields.webEngageSdk": "WebEngage SDK",
+    "settings.serviceIntegration.fields.clarityProjectId": "Clarity Project Id",
+    "settings.serviceIntegration.fields.hotjarScriptHeader":
+      "Hotjar Script Header",
+    "settings.serviceIntegration.fields.snapchatPixelId": "Snapchat Pixel ID",
+    "settings.serviceIntegration.fields.snapchatCatalogLink":
+      "Snapchat Catalog Link",
+    "settings.serviceIntegration.fields.tiktokPixelId": "Tiktok Pixel ID",
+    "settings.serviceIntegration.fields.tiktokCatalogLink":
+      "Tiktok Catalog Link",
+    "settings.serviceIntegration.fields.tiktokCapiToken":
+      "TikTok CAPI Access Token",
+    "settings.serviceIntegration.placeholder.webEngage":
+      "YOUR_WEBENGAGE_LICENSE_CODE",
+    "settings.serviceIntegration.placeholder.clarity":
+      "YOUR_CLARITY_PROJECT_ID",
+    "settings.serviceIntegration.extract": "استخراج",
+    "settings.serviceIntegration.requestCatalogLink": "طلب رابط الكتالوج",
+    "settings.serviceIntegration.snapDisconnect": "إلغاء ربط سناب شات",
+
+    "settings.tabs.paymentMethods": "طرق الدفع",
+    "settings.paymentMethods.sectionTitle": "التحكم في طرق الدفع",
+    "settings.paymentMethods.fields.creditCard": "البطاقة الائتمانية",
+    "settings.paymentMethods.fields.bankTransfer": "التحويل البنكي",
+
+    "settings.tabs.seo": "SEO",
+    "settings.seo.sectionTitle": "اعدادات SEO",
+    "settings.seo.fields.title": "SEO Title",
+    "settings.seo.fields.keywords": "SEO Keywords",
+    "settings.seo.fields.keywordsHint": "(افصل بين كل كلمة بعلامة ,)",
+    "settings.seo.fields.description": "SEO Description",
+
+    "settings.tabs.donationSuccess": "صفحة النجاح",
+    "settings.donationSuccess.sectionTitle": "المشاريع المقترحة",
+    "settings.donationSuccess.fields.suggestedProjects": "المشاريع المقترحة",
+    "settings.donationSuccess.placeholder": "اختر المشاريع المعروضة بعد التبرع",
+    "settings.donationSuccess.projectOptions.wessal": "وصال خير",
+    "settings.donationSuccess.projectOptions.mosques": "إعمار مساجد الله",
+    "settings.donationSuccess.projectOptions.ramadan": "رمضان يجمعنا",
+    "settings.donationSuccess.projectOptions.distress_relief":
+      "مشروع كشف الكربة (حملة العيد)",
+    "settings.donationSuccess.projectOptions.orphan_joy": "فرحة يتيم",
+    "settings.donationSuccess.projectOptions.orphan_housing":
+      "مشروع إسكان الأيتام الأول",
+    "settings.donationSuccess.projectOptions.training_center":
+      "دعم مركز التدريب والتأهيل",
+    "settings.donationSuccess.projectOptions.mushafs_1000": "1000 مصحف",
+
+    "settings.tabs.maintenance": "الصيانة",
+    "settings.maintenance.pageTitle": "وضع الصيانة",
+    "settings.maintenance.description":
+      "بعد تفعيل وضع الصيانة ستتمكن فقط الدخول الى لوحة التحكم ، بينما العملاء ستظهر لهم صفحة الصيانة",
+    "settings.maintenance.fields.enabled": "تفعيل وضع الصيانة",
+    "settings.maintenance.fields.title": "العنوان الرئيسي للصيانة",
+    "settings.maintenance.fields.message": "رسالة الصيانة",
+    "settings.maintenance.defaults.title": "وضع الصيانة",
+    "settings.maintenance.defaults.messageHtml":
+      "<p>عذرا المتجر في وضع الصيانة ... شكرا لزيارتكم</p>",
+
+    "settings.tabs.messages": "التحكم في الرسائل",
+    "settings.messages.pageTitle": "التحكم في الرسائل",
+    "settings.messages.searchLabel": "ابحث:",
+    "settings.messages.searchPlaceholder": "بحث",
+    "settings.messages.exportExcel": "Excel",
+    "settings.messages.show": "اظهر",
+    "settings.messages.table.name": "اسم الرسالة",
+    "settings.messages.table.status": "الحالة",
+    "settings.messages.table.options": "الخيارات",
+    "settings.messages.status.active": "مفعل",
+    "settings.messages.status.inactive": "معطل",
+    "settings.messages.pause": "إيقاف",
+    "settings.messages.paginationTotal":
+      "اظهار {from} الى {to} من اصل {total} مدخل",
+    "settings.sitemap.pageTitle": "انشاء ملفات ال Sitemap",
+    "settings.sitemap.breadcrumb": "Sitemap",
+    "settings.sitemap.rows.news": "المقالات و الاخبار Sitemap",
+    "settings.sitemap.rows.projects": "المشاريع الحالية Sitemap",
+    "settings.sitemap.rows.pages": "صفحات الموقع Sitemap",
+    "settings.sitemap.buttons.pending": "جاري الإنشاء....",
+    "settings.sitemap.buttons.createFile": "انشاء الملف",
+    "settings.sitemap.pending": "هذا الإجراء غير مربوط بالنظام حالياً.",
+    "settings.sitemap.created": "تم إنشاء ملف الـ Sitemap بنجاح.",
 
     "transfers.title": "قائمة التحويلات",
     "transfers.subtitle": "عرض وإدارة التحويلات",

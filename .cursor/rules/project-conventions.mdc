@@ -6,16 +6,28 @@ alwaysApply: true
 # Project Conventions
 
 ## Stack
+
 - Next.js 14 App Router, TypeScript, Ant Design 5, RTL (Arabic primary)
 - Locale: `providers/locale-provider.tsx` (EN + AR keys via `useLocale` / `t()`)
 
 ## File Layout
+
 - Pages: `app/(app)/<section>/page.tsx`
 - Components: `components/<section>/` with `index.ts` barrel exports
 - Mock data: `lib/<section>-mock.ts`
 - Shared layout: `components/layout/`
 
 ## Patterns
+
 - Forms use Ant `Form` + `App.useApp().message` for feedback
 - Breadcrumbs via `<PageBreadcrumb>` from `components/layout`
 - New locale keys go in both `en` and `ar` objects in `locale-provider.tsx`
+
+## RTL-first layout (Arabic is primary)
+
+Reference UIs and screenshots are usually **RTL**. `LocaleProvider` sets `document.documentElement.dir` to `rtl` when locale is `ar`. When implementing pages:
+
+- Prefer **logical** CSS over physical: `marginInlineStart` / `marginInlineEnd`, `paddingInline`, `insetInlineStart`, `textAlign: "start"` / `"end"`, not `left`/`right` or `marginLeft`/`marginRight` unless symmetric.
+- **DOM order + `justify-content: space-between`:** Put the **label first**, then the **control** (e.g. radio group), so in RTL the label sits on the **visual right** and controls on the **visual left**, matching typical Arabic forms.
+- **Primary actions at the “end” of the reading line:** Use `justifyContent: "flex-end"` on a full-width row so in **RTL** the button sits on the **physical left** (inline-end) and in **LTR** on the **physical right**—both are the correct “end” for that direction.
+- Rely on Ant Design **`Row` / `Col` / `Space` / `Form`** under the app’s direction context; avoid hard-coding visual mirroring with `flexDirection: "row-reverse"` unless there is a specific reason.

@@ -18,6 +18,7 @@ import {
   CommentOutlined,
   LinkOutlined,
   DollarOutlined,
+  SettingOutlined,
 } from "@ant-design/icons";
 import { useLocale } from "@/providers/locale-provider";
 
@@ -65,6 +66,15 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/affiliate/current-links",
     "/affiliate/archived-links",
     "/affiliate/coordinator-donations",
+    "/settings/general",
+    "/settings/service-integration",
+    "/settings/payment-methods",
+    "/settings/seo",
+    "/settings/donation-success",
+    "/settings/maintenance",
+    "/settings/messages",
+    "/settings/sitemap",
+    "/settings",
   ];
 
   const menuItems = [
@@ -251,6 +261,11 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
           label: t("sidebar.adLinksCoordinatorDonations"),
         },
       ],
+    },
+    {
+      key: "/settings",
+      icon: <SettingOutlined />,
+      label: t("sidebar.settings"),
     },
   ];
 
