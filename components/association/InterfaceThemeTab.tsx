@@ -89,11 +89,11 @@ export function InterfaceThemeTab() {
             <FileTextOutlined style={{ fontSize: 22, color: accentIconColor, marginTop: 2 }} />
             <div style={{ flex: 1 }}>
               <Typography.Title level={5} style={{ margin: 0 }}>
-                ألوان لوحة التحكم
+                ألوان لوحة المعلومات
               </Typography.Title>
               <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
-                يمكنك اختيار الألوان الخاصة بلوحة التحكم من خلال رابط تعديل بيانات الجمعية. أي تعديل هنا
-                يُحفظ في المتصفح ويطبّق فوراً على لوحة التحكم.
+                يمكنك اختيار الألوان الخاصة بلوحة المعلومات من خلال رابط تعديل بيانات الجمعية. أي تعديل هنا
+                يُحفظ في المتصفح ويطبّق فوراً على لوحة المعلومات.
               </Typography.Paragraph>
             </div>
           </Space>
@@ -104,7 +104,7 @@ export function InterfaceThemeTab() {
             <ColorPicker
               value={theme.dashboardPrimary}
               onChangeComplete={(c) => patch({ dashboardPrimary: toHex(c) })}
-              presets={[{ label: 'لوحة التحكم', colors: DASHBOARD_PRESETS }]}
+              presets={[{ label: 'لوحة المعلومات', colors: DASHBOARD_PRESETS }]}
             />
           </Space>
         </Space>

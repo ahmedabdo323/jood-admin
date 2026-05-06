@@ -47,7 +47,8 @@ export function PageBreadcrumb({ title, subtitle, items = [], extra }: PageBread
           ),
         }))}
       />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      {/* dissable this for now */}
+      {/* <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <Title level={3} style={{ margin: 0 }}>{title}</Title>
           {subtitle && (
@@ -55,7 +56,7 @@ export function PageBreadcrumb({ title, subtitle, items = [], extra }: PageBread
           )}
         </div>
         {extra && <div>{extra}</div>}
-      </div>
+      </div> */}
     </div>
   );
 }

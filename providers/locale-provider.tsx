@@ -61,6 +61,9 @@ const translations: Record<Locale, Record<string, string>> = {
 
     "layout.appName": "Jood Admin",
     "layout.collapse": "Collapse sidebar",
+    "layout.footer.supportContact":
+      "For technical support services, please contact via email",
+    "layout.footer.privacyPolicy": "Privacy policy",
     "sidebar.myAssociation": "My Association",
     "sidebar.associationData": "Association Data",
     "sidebar.editAssociationData": "Edit Association Data",
@@ -1166,7 +1169,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "common.items": "عنصر",
     "common.page": "صفحة",
     "common.home": "الرئيسية",
-    "common.dashboard": "لوحة التحكم",
+    "common.dashboard": "لوحة المعلومات",
     "common.settings": "الإعدادات",
     "common.profile": "الملف الشخصي",
     "common.logout": "تسجيل الخروج",
@@ -1176,6 +1179,9 @@ const translations: Record<Locale, Record<string, string>> = {
 
     "layout.appName": "جود أدمن",
     "layout.collapse": "طي القائمة",
+    "layout.footer.supportContact":
+      "لخدمات الدعم الفني يرجى مراسلة البريد الإلكتروني",
+    "layout.footer.privacyPolicy": "سياسة الخصوصية",
     "sidebar.myAssociation": "جمعيتي",
     "sidebar.associationData": "بيانات الجمعية",
     "sidebar.editAssociationData": "تعديل بيانات جمعية",
@@ -1233,7 +1239,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "sidebar.support": "الدعم الفني",
     "sidebar.supportRequests": "طلبات الدعم الفني",
     "sidebar.supportFaq": "الاسئلة الشائعة",
-    "sidebar.supportDashboardGuide": "دليل لوحة التحكم",
+    "sidebar.supportDashboardGuide": "دليل لوحة المعلومات",
     "sidebar.supportSystemUpdates": "تحديثات النظام",
     "sidebar.usersPermissions": "الصلاحيات والمستخدمين",
 
@@ -1352,7 +1358,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "settings.tabs.maintenance": "الصيانة",
     "settings.maintenance.pageTitle": "وضع الصيانة",
     "settings.maintenance.description":
-      "بعد تفعيل وضع الصيانة ستتمكن فقط الدخول الى لوحة التحكم ، بينما العملاء ستظهر لهم صفحة الصيانة",
+      "بعد تفعيل وضع الصيانة ستتمكن فقط الدخول الى لوحة المعلومات ، بينما العملاء ستظهر لهم صفحة الصيانة",
     "settings.maintenance.fields.enabled": "تفعيل وضع الصيانة",
     "settings.maintenance.fields.title": "العنوان الرئيسي للصيانة",
     "settings.maintenance.fields.message": "رسالة الصيانة",
@@ -1642,9 +1648,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "support.faq.pageTitle": "الاسئلة الشائعة",
     "support.faq.subtitle": "إدارة الأسئلة الشائعة للدعم الفني",
     "support.faq.updatedAt": "اخر تحديث: {date}",
-    "support.dashboardGuide.pageTitle": "دليل لوحة التحكم",
+    "support.dashboardGuide.pageTitle": "دليل لوحة المعلومات",
     "support.dashboardGuide.breadcrumbPages": "صفحات دليل التشغيل",
-    "support.dashboardGuide.subtitle": "إدارة موارد دليل لوحة التحكم",
+    "support.dashboardGuide.subtitle": "إدارة موارد دليل لوحة المعلومات",
     "support.systemUpdates.pageTitle": "تحديثات النظام",
     "support.systemUpdates.subtitle": "إدارة تحديثات الدعم الفني",
     "support.systemUpdates.excel": "Excel",
@@ -2212,7 +2218,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "products.form.saveProduct": "حفظ المنتج",
     "products.form.publicBase": "أساس رابط المنتج",
 
-    "dashboard.title": "لوحة التحكم",
+    "dashboard.title": "لوحة المعلومات",
     "dashboard.welcome": "مرحباً بعودتك",
     "dashboard.section.donations": "ملخص التبرعات",
     "dashboard.section.associations": "أداء الجمعية",
