@@ -20,6 +20,10 @@ interface RequestsListPageProps<T> {
   rowKey: string | ((record: T) => string);
   showCsv?: boolean;
   scrollX?: number;
+  headerActions?: React.ReactNode;
+  listKeyPrefix?: string;
+  exportLabelKey?: string;
+  menuButtonStyle?: React.CSSProperties;
 }
 
 export function RequestsListPage<T extends Record<string, any>>({
@@ -30,6 +34,10 @@ export function RequestsListPage<T extends Record<string, any>>({
   rowKey,
   showCsv = false,
   scrollX = 1100,
+  headerActions,
+  listKeyPrefix = "requests.list",
+  exportLabelKey,
+  menuButtonStyle,
 }: RequestsListPageProps<T>) {
   const { t } = useLocale();
   const [page, setPage] = useState(1);
@@ -58,6 +66,7 @@ export function RequestsListPage<T extends Record<string, any>>({
           <Typography.Title level={4} style={{ margin: 0 }}>
             {title}
           </Typography.Title>
+          {headerActions}
         </div>
 
         <ListActionToolbar>
@@ -66,15 +75,15 @@ export function RequestsListPage<T extends Record<string, any>>({
               type="primary"
               icon={<MenuOutlined />}
               size="small"
-              style={{ minWidth: 36 }}
+              style={{ minWidth: 36, ...menuButtonStyle }}
             />
             {showCsv && (
               <SecondaryActionButton>
-                {t("requests.list.csv")}
+                {t(`${listKeyPrefix}.csv`)}
               </SecondaryActionButton>
             )}
             <SecondaryActionButton>
-              {t("requests.list.exportExcel")}
+              {t(exportLabelKey ?? `${listKeyPrefix}.exportExcel`)}
             </SecondaryActionButton>
             <Select
               value={String(pageSize)}
@@ -89,7 +98,9 @@ export function RequestsListPage<T extends Record<string, any>>({
                 { value: "50", label: "50" },
               ]}
             />
-            <Typography.Text>{t("requests.list.showEntries")}</Typography.Text>
+            <Typography.Text>
+              {t(`${listKeyPrefix}.showEntries`)}
+            </Typography.Text>
           </Space>
         </ListActionToolbar>
 
@@ -111,7 +122,7 @@ export function RequestsListPage<T extends Record<string, any>>({
             },
           }}
           paginationShowTotal={(tot, range) =>
-            t("requests.list.paginationTotal", {
+            t(`${listKeyPrefix}.paginationTotal`, {
               from: range[0],
               to: range[1],
               total: tot,

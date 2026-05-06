@@ -23,6 +23,9 @@ import {
   GlobalOutlined,
   UnorderedListOutlined,
   CarryOutOutlined,
+  CustomerServiceOutlined,
+  QuestionCircleOutlined,
+  FileTextOutlined,
 } from "@ant-design/icons";
 import { useLocale } from "@/providers/locale-provider";
 
@@ -69,6 +72,11 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/requests/complaints",
     "/requests/projects",
     "/requests/volunteer-forms",
+    "/support/requests",
+    "/support/faq",
+    "/support/dashboard-guide",
+    "/support/system-updates",
+    "/users-permissions",
     "/affiliate/coordinators",
     "/affiliate/current-links",
     "/affiliate/archived-links",
@@ -252,7 +260,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
         },
       ],
     },
- 
+
     {
       key: "ad-links-menu",
       icon: <LinkOutlined />,
@@ -366,6 +374,37 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
         },
       ],
     },
+    {
+      key: "support-menu",
+      icon: <CustomerServiceOutlined />,
+      label: t("sidebar.support"),
+      children: [
+        {
+          key: "/support/requests",
+          label: t("sidebar.supportRequests"),
+        },
+        {
+          key: "/support/faq",
+          icon: <QuestionCircleOutlined />,
+          label: t("sidebar.supportFaq"),
+        },
+        {
+          key: "/support/dashboard-guide",
+          icon: <LinkOutlined />,
+          label: t("sidebar.supportDashboardGuide"),
+        },
+        {
+          key: "/support/system-updates",
+          icon: <FileTextOutlined />,
+          label: t("sidebar.supportSystemUpdates"),
+        },
+      ],
+    },
+    {
+      key: "/users-permissions",
+      icon: <SettingOutlined />,
+      label: t("sidebar.usersPermissions"),
+    },
   ];
 
   const selectedKey =
@@ -448,6 +487,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             "transfers-menu",
             "feedback-menu",
             "requests-menu",
+            "support-menu",
             "ad-links-menu",
             "website-menu",
             "website-news-menu",
