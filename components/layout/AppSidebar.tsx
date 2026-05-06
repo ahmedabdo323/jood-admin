@@ -436,10 +436,11 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
       }}
     >
       <Sider
-        className="jood-sidebar-root"
+        className="jood-sidebar-root modern-scrollbar"
         collapsible
         collapsed={collapsed}
         onCollapse={onCollapse}
+        trigger={null}
         width={240}
         style={{
           background: "var(--jood-sidebar-bg, #ffffff)",
@@ -474,7 +475,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
           </Text>
         </div>
         <Menu
-          className="jood-sidebar-menu"
+          className="jood-sidebar-menu "
           mode="inline"
           selectedKeys={[selectedKey]}
           defaultOpenKeys={[
@@ -502,7 +503,6 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             borderInlineEnd: 0,
             paddingTop: 8,
             background: "transparent",
-            paddingBottom: "50px",
           }}
           items={menuItems}
         />

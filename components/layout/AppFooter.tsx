@@ -11,9 +11,9 @@ export function AppFooter() {
   return (
     <Footer
       style={{
-        background: "#f2f2f2",
-        borderTop: "1px solid #e6e6e6",
-        padding: "10px 24px",
+        background: "white",
+        borderTop: "1px solid #f0f0f0",
+        padding: "14px 24px",
         fontSize: 12,
       }}
     >

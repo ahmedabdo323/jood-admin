@@ -424,7 +424,6 @@ export default function AssociationProfilePage() {
         title={t('sidebar.associationData')}
         subtitle={t('dashboard.welcome')}
         items={[
-          { label: t('common.dashboard'), href: '/dashboard' },
           { label: t('sidebar.myAssociation') },
           { label: t('sidebar.associationData') },
         ]}
