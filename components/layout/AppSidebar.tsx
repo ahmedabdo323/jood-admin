@@ -22,6 +22,7 @@ import {
   MailOutlined,
   GlobalOutlined,
   UnorderedListOutlined,
+  CarryOutOutlined,
 } from "@ant-design/icons";
 import { useLocale } from "@/providers/locale-provider";
 
@@ -65,6 +66,9 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/donors/current",
     "/comments",
     "/ratings",
+    "/requests/complaints",
+    "/requests/projects",
+    "/requests/volunteer-forms",
     "/affiliate/coordinators",
     "/affiliate/current-links",
     "/affiliate/archived-links",
@@ -248,6 +252,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
         },
       ],
     },
+ 
     {
       key: "ad-links-menu",
       icon: <LinkOutlined />,
@@ -272,6 +277,35 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
           key: "/affiliate/coordinator-donations",
           icon: <DollarOutlined />,
           label: t("sidebar.adLinksCoordinatorDonations"),
+        },
+      ],
+    },
+
+    {
+      key: "/settings",
+      icon: <SettingOutlined />,
+      label: t("sidebar.settings"),
+    },
+    {
+      key: "correspondence-menu",
+      icon: <MailOutlined />,
+      label: t("sidebar.correspondence"),
+      children: [
+        {
+          key: "/correspondence/bulk-message",
+          label: t("sidebar.correspondenceBulkMessage"),
+        },
+        {
+          key: "/correspondence/custom-message",
+          label: t("sidebar.correspondenceCustomMessage"),
+        },
+        {
+          key: "/correspondence/store-service-points",
+          label: t("sidebar.correspondenceStoreServicePoints"),
+        },
+        {
+          key: "/correspondence/history",
+          label: t("sidebar.correspondenceHistory"),
         },
       ],
     },
@@ -314,30 +348,21 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
       ],
     },
     {
-      key: "/settings",
-      icon: <SettingOutlined />,
-      label: t("sidebar.settings"),
-    },
-    {
-      key: "correspondence-menu",
-      icon: <MailOutlined />,
-      label: t("sidebar.correspondence"),
+      key: "requests-menu",
+      icon: <CarryOutOutlined />,
+      label: t("sidebar.requests"),
       children: [
         {
-          key: "/correspondence/bulk-message",
-          label: t("sidebar.correspondenceBulkMessage"),
+          key: "/requests/complaints",
+          label: t("sidebar.requestsComplaints"),
         },
         {
-          key: "/correspondence/custom-message",
-          label: t("sidebar.correspondenceCustomMessage"),
+          key: "/requests/projects",
+          label: t("sidebar.requestsProjects"),
         },
         {
-          key: "/correspondence/store-service-points",
-          label: t("sidebar.correspondenceStoreServicePoints"),
-        },
-        {
-          key: "/correspondence/history",
-          label: t("sidebar.correspondenceHistory"),
+          key: "/requests/volunteer-forms",
+          label: t("sidebar.requestsVolunteerForms"),
         },
       ],
     },
@@ -422,6 +447,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             "donations-menu",
             "transfers-menu",
             "feedback-menu",
+            "requests-menu",
             "ad-links-menu",
             "website-menu",
             "website-news-menu",
