@@ -846,6 +846,16 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.current.statusInactive": "Inactive",
     "projects.current.paginationTotal":
       "Showing {from} to {to} of {total} entries",
+
+    "projects.reports.addReport": "Add project report",
+    "projects.reports.table.reportName": "Report name",
+    "projects.reports.table.project": "Project",
+    "projects.reports.table.period": "Time period",
+    "projects.reports.table.periodFrom": "From",
+    "projects.reports.table.periodTo": "To",
+    "projects.reports.table.dateAdded": "Date added",
+    "projects.reports.table.publishDate": "Publication date",
+
     "projects.current.view": "View",
     "projects.current.detailSubtitle": "Project details",
     "projects.current.detailNotFound": "Project not found",
@@ -904,6 +914,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.create.projectCompletionAlert": "Project completion alert",
     "projects.create.copyProject": "Copy project",
     "projects.create.showEndowmentCertificate": "Show endowment certificate",
+    "projects.create.endowmentCertificateImage": "Endowment certificate image",
     "projects.create.showInQuickDonationList":
       "Show project in quick donation list",
     "projects.create.seoTitle": "SEO title",
@@ -1954,6 +1965,16 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.current.statusInactive": "غير فعال",
     "projects.current.paginationTotal":
       "إظهار {from} إلى {to} من أصل {total} مدخل",
+
+    "projects.reports.addReport": "أضافة تقرير مشروع",
+    "projects.reports.table.reportName": "اسم التقرير",
+    "projects.reports.table.project": "المشروع",
+    "projects.reports.table.period": "الفترة الزمنية",
+    "projects.reports.table.periodFrom": "من",
+    "projects.reports.table.periodTo": "الى",
+    "projects.reports.table.dateAdded": "تاريخ الاضافة",
+    "projects.reports.table.publishDate": "تاريخ النشر",
+
     "projects.current.view": "عرض",
     "projects.current.detailSubtitle": "تفاصيل المشروع",
     "projects.current.detailNotFound": "المشروع غير موجود",
@@ -1989,7 +2010,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.create.lang.fr": "Français",
     "projects.create.symbolicImage": "الصورة الرمزية",
     "projects.create.upload": "تحميل",
-    "projects.create.titleOnPage": "العنوان على الصفحة",
+    "projects.create.titleOnPage": "العنوان على المنصة",
     "projects.create.projectName": "اسم المشروع",
     "projects.create.projectLink": "رابط المشروع",
     "projects.create.requiredAmount": "المبلغ المطلوب",
@@ -2000,18 +2021,19 @@ const translations: Record<Locale, Record<string, string>> = {
     "projects.create.startDate": "تاريخ البداية",
     "projects.create.endDate": "تاريخ النهاية",
     "projects.create.minimumDonation": "الحد الأدنى للتبرع",
-    "projects.create.maxPreviousDonations": "أقصى عدد تبرعات سابقة",
-    "projects.create.projectStatusStart": "بدء المشروع بصفة",
+    "projects.create.maxPreviousDonations": "اضافة تبرعات سابقة",
+    "projects.create.projectStatusStart": "ربط المشروع بإهداء",
     "projects.create.showOpenProjectsOnCompletion":
-      "إتاحة مشاريع مفتوحة في صفحة المشروع عند الاكتمال",
+      "إضافة مشاريع مقترحة في صفحة المشروع عند الاكتمال",
     "projects.create.nationalCenterRedirectLink":
-      "رابط توجيه جمع التبرعات في المركز الوطني",
-    "projects.create.showOnHomePage": "عرض على الصفحة الرئيسية",
+      "رابط ترخيص جمع التبرعات في المركز الوطنى",
+    "projects.create.showOnHomePage": "عرض في الصفحة الرئيسية",
     "projects.create.hideProjectFromStore": "إخفاء المشروع من المتجر",
     "projects.create.showAchievementIndicator": "عرض مؤشر الإنجاز",
     "projects.create.projectCompletionAlert": "تنبيه اكتمال مشروع",
     "projects.create.copyProject": "نسخ المشروع",
-    "projects.create.showEndowmentCertificate": "عرض شهادة وقفية",
+    "projects.create.showEndowmentCertificate": "عمل شهادة وقفية",
+    "projects.create.endowmentCertificateImage": "صورة الشهادة الوقفية",
     "projects.create.showInQuickDonationList":
       "إظهار المشروع في قائمة التبرع السريع",
     "projects.create.seoTitle": "Seo title",

@@ -14,6 +14,7 @@ import { PageBreadcrumb } from "@/components/layout";
 import {
   DataTable,
   FilterToggleButton,
+  ListActionToolbar,
   SecondaryActionButton,
 } from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
@@ -237,15 +238,7 @@ export default function AffiliateCoordinatorDonationsPage() {
           </Card>
         )}
 
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 12,
-            alignItems: "center",
-            marginBottom: 12,
-          }}
-        >
+        <ListActionToolbar>
           <Space wrap size={8}>
             <Button
               type="primary"
@@ -273,7 +266,7 @@ export default function AffiliateCoordinatorDonationsPage() {
               {t("transfers.showEntries")}
             </Typography.Text>
           </Space>
-        </div>
+        </ListActionToolbar>
 
         <DataTable<CoordinatorDonationRow>
           noCard

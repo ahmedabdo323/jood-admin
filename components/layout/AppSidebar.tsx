@@ -421,6 +421,7 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             colorText: "var(--jood-sidebar-text)",
             itemColor: "var(--jood-sidebar-text)",
             itemSelectedColor: "var(--jood-sidebar-accent)",
+            subMenuItemSelectedColor: "var(--jood-sidebar-accent)",
             itemHoverColor: "var(--jood-sidebar-accent)",
             itemSelectedBg:
               "color-mix(in srgb, var(--jood-sidebar-accent) 14%, var(--jood-sidebar-bg))",

@@ -1,22 +1,21 @@
-'use client';
+"use client";
 
-import React, { useMemo, useState } from 'react';
-import { Button, Card, Col, Input, Row, Select, Space, Typography } from 'antd';
-import type { ColumnsType } from 'antd/es/table';
+import React, { useMemo, useState } from "react";
+import { Button, Card, Col, Input, Row, Select, Space, Typography } from "antd";
+import type { ColumnsType } from "antd/es/table";
 import {
   FilterOutlined,
   SearchOutlined,
   FileExcelOutlined,
-  MenuOutlined,
-} from '@ant-design/icons';
-import { PageBreadcrumb } from '@/components/layout';
-import { DataTable } from '@/components/table';
-import { useLocale } from '@/providers/locale-provider';
+} from "@ant-design/icons";
+import { PageBreadcrumb } from "@/components/layout";
+import { DataTable, ListActionToolbar } from "@/components/table";
+import { useLocale } from "@/providers/locale-provider";
 
 const secondaryBtnStyle: React.CSSProperties = {
-  borderColor: '#b2ebf2',
-  color: '#00838f',
-  background: '#e0f7fa',
+  borderColor: "#b2ebf2",
+  color: "#00838f",
+  background: "#e0f7fa",
 };
 
 interface AbandonedCartRow {
@@ -45,42 +44,42 @@ export default function AbandonedCartsPage() {
 
   const columns: ColumnsType<AbandonedCartRow> = [
     {
-      title: t('abandonedCarts.table.projectName'),
-      dataIndex: 'projectName',
-      align: 'center',
+      title: t("abandonedCarts.table.projectName"),
+      dataIndex: "projectName",
+      align: "center",
     },
     {
-      title: t('abandonedCarts.table.phone'),
-      dataIndex: 'phone',
-      align: 'center',
+      title: t("abandonedCarts.table.phone"),
+      dataIndex: "phone",
+      align: "center",
     },
     {
-      title: t('abandonedCarts.table.cartDate'),
-      dataIndex: 'cartDate',
-      align: 'center',
+      title: t("abandonedCarts.table.cartDate"),
+      dataIndex: "cartDate",
+      align: "center",
     },
     {
-      title: t('abandonedCarts.table.donationAmount'),
-      dataIndex: 'donationAmount',
-      align: 'center',
-      render: (v: number) => v ? `${v.toLocaleString('ar-SA')} د.ج` : '-',
+      title: t("abandonedCarts.table.donationAmount"),
+      dataIndex: "donationAmount",
+      align: "center",
+      render: (v: number) => (v ? `${v.toLocaleString("ar-SA")} د.ج` : "-"),
     },
     {
-      title: t('abandonedCarts.table.details'),
-      dataIndex: 'id',
-      align: 'center',
-      render: () => '-',
+      title: t("abandonedCarts.table.details"),
+      dataIndex: "id",
+      align: "center",
+      render: () => "-",
     },
   ];
 
   return (
     <div>
       <PageBreadcrumb
-        title={t('sidebar.abandonedCarts')}
-        subtitle={t('abandonedCarts.subtitle')}
+        title={t("sidebar.abandonedCarts")}
+        subtitle={t("abandonedCarts.subtitle")}
         items={[
-          { label: t('common.home'), href: '/dashboard' },
-          { label: t('sidebar.abandonedCarts') },
+          { label: t("common.home"), href: "/dashboard" },
+          { label: t("sidebar.abandonedCarts") },
         ]}
       />
 
@@ -88,64 +87,71 @@ export default function AbandonedCartsPage() {
         {/* Header */}
         <div
           style={{
-            display: 'flex',
-            flexWrap: 'wrap',
+            display: "flex",
+            flexWrap: "wrap",
             gap: 12,
-            alignItems: 'center',
-            justifyContent: 'space-between',
+            alignItems: "center",
+            justifyContent: "space-between",
             marginBottom: 12,
           }}
         >
           <Typography.Title level={4} style={{ margin: 0 }}>
-            {t('abandonedCarts.title')}
+            {t("abandonedCarts.title")}
           </Typography.Title>
           <Space wrap size={8}>
             <Button
               icon={<FilterOutlined />}
-              style={filterOpen ? { ...secondaryBtnStyle, borderColor: '#00838f' } : secondaryBtnStyle}
+              style={
+                filterOpen
+                  ? { ...secondaryBtnStyle, borderColor: "#00838f" }
+                  : secondaryBtnStyle
+              }
               onClick={() => setFilterOpen((o) => !o)}
             >
-              {t('abandonedCarts.filterResults')}
+              {t("abandonedCarts.filterResults")}
             </Button>
           </Space>
         </div>
 
-        {/* Toolbar */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 12,
-            alignItems: 'center',
-            marginBottom: filterOpen ? 16 : 12,
-          }}
-        >
+        <ListActionToolbar filterOpen={filterOpen}>
           <Space wrap size={8}>
             <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
-              {t('abandonedCarts.exportExcel')}
+              {t("abandonedCarts.exportExcel")}
             </Button>
-
-
           </Space>
-        </div>
+        </ListActionToolbar>
 
         {/* Filter Panel */}
         {filterOpen && (
           <Card
             size="small"
-            style={{ marginBottom: 16, background: '#fafafa', borderColor: '#f0f0f0' }}
+            style={{
+              marginBottom: 16,
+              background: "#fafafa",
+              borderColor: "#f0f0f0",
+            }}
             styles={{ body: { padding: 16 } }}
           >
             <Row gutter={[12, 12]}>
               <Col xs={24} sm={12} md={8}>
-                <Input placeholder={t('abandonedCarts.filter.projectName')} allowClear />
+                <Input
+                  placeholder={t("abandonedCarts.filter.projectName")}
+                  allowClear
+                />
               </Col>
               <Col xs={24} sm={12} md={8}>
-                <Input placeholder={t('abandonedCarts.filter.phone')} allowClear />
+                <Input
+                  placeholder={t("abandonedCarts.filter.phone")}
+                  allowClear
+                />
               </Col>
               <Col xs={24} sm={12} md={8}>
-                <Button type="primary" icon={<SearchOutlined />} style={{ background: '#1e40af', width: '100%' }}>
-                  {t('common.search')}
+                <Button
+                  type="primary"
+                  icon={<SearchOutlined />}
+                  style={{ background: "#1e40af", width: "100%" }}
+                >
+                  {t("common.search")}
                 </Button>
               </Col>
             </Row>
@@ -166,10 +172,17 @@ export default function AbandonedCartsPage() {
             total,
             showSizeChanger: true,
             pageSizeOptions: [10, 15, 25, 50, 100],
-            onChange: (p, ps) => { setPage(p); setPageSize(ps); },
+            onChange: (p, ps) => {
+              setPage(p);
+              setPageSize(ps);
+            },
           }}
           paginationShowTotal={(tot, range) =>
-            t('abandonedCarts.paginationTotal', { from: range[0], to: range[1], total: tot })
+            t("abandonedCarts.paginationTotal", {
+              from: range[0],
+              to: range[1],
+              total: tot,
+            })
           }
         />
       </Card>

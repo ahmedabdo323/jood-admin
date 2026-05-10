@@ -1,10 +1,22 @@
-'use client';
+"use client";
 
-import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Button, Card, Col, DatePicker, Dropdown, Input, Row, Select, Space, Tag, Typography } from 'antd';
-import type { ColumnsType } from 'antd/es/table';
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  Button,
+  Card,
+  Col,
+  DatePicker,
+  Dropdown,
+  Input,
+  Row,
+  Select,
+  Space,
+  Tag,
+  Typography,
+} from "antd";
+import type { ColumnsType } from "antd/es/table";
 import {
   DownOutlined,
   FilterOutlined,
@@ -19,16 +31,20 @@ import {
   PauseCircleOutlined,
   DeleteOutlined,
   VerticalAlignTopOutlined,
-} from '@ant-design/icons';
-import { PageBreadcrumb } from '@/components/layout';
-import { DataTable } from '@/components/table';
-import { useLocale } from '@/providers/locale-provider';
-import { buildCurrentProducts, type ProductRow, type ProductStatus } from '@/lib/products-mock';
+} from "@ant-design/icons";
+import { PageBreadcrumb } from "@/components/layout";
+import { DataTable, ListActionToolbar } from "@/components/table";
+import { useLocale } from "@/providers/locale-provider";
+import {
+  buildCurrentProducts,
+  type ProductRow,
+  type ProductStatus,
+} from "@/lib/products-mock";
 
 const secondaryBtnStyle: React.CSSProperties = {
-  borderColor: '#b2ebf2',
-  color: '#00838f',
-  background: '#e0f7fa',
+  borderColor: "#b2ebf2",
+  color: "#00838f",
+  background: "#e0f7fa",
 };
 
 const circleAction = (
@@ -50,11 +66,11 @@ const circleAction = (
       width: 32,
       height: 32,
       minWidth: 32,
-      borderRadius: '50%',
+      borderRadius: "50%",
       padding: 0,
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
       color,
       border: `1px solid ${color}33`,
       background: `${color}14`,
@@ -80,16 +96,20 @@ export default function ProductsCurrentPage() {
   const total = allRows.length;
 
   const actionMenuItems: { key: string; label: string; danger?: boolean }[] = [
-    { key: 'activate', label: t('products.current.actionsMenu.activate') },
-    { key: 'deactivate', label: t('products.current.actionsMenu.deactivate') },
-    { key: 'export', label: t('products.current.actionsMenu.exportSelection') },
-    { key: 'delete', label: t('products.current.actionsMenu.delete'), danger: true },
+    { key: "activate", label: t("products.current.actionsMenu.activate") },
+    { key: "deactivate", label: t("products.current.actionsMenu.deactivate") },
+    { key: "export", label: t("products.current.actionsMenu.exportSelection") },
+    {
+      key: "delete",
+      label: t("products.current.actionsMenu.delete"),
+      danger: true,
+    },
   ];
 
   const columns: ColumnsType<ProductRow> = [
     {
-      title: t('products.current.table.image'),
-      dataIndex: 'thumbColor',
+      title: t("products.current.table.image"),
+      dataIndex: "thumbColor",
       width: 72,
       render: (color: string, row: ProductRow) => (
         <div
@@ -98,10 +118,10 @@ export default function ProductsCurrentPage() {
             height: 40,
             borderRadius: 6,
             background: color,
-            color: '#fff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            color: "#fff",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
             fontSize: 14,
             fontWeight: 600,
           }}
@@ -111,94 +131,113 @@ export default function ProductsCurrentPage() {
       ),
     },
     {
-      title: t('products.current.table.code'),
-      dataIndex: 'code',
+      title: t("products.current.table.code"),
+      dataIndex: "code",
       width: 88,
     },
     {
-      title: t('products.current.table.name'),
-      dataIndex: 'name',
+      title: t("products.current.table.name"),
+      dataIndex: "name",
       render: (name: string, row: ProductRow) => (
-        <Link href={`/products/current/${encodeURIComponent(row.id)}`} onClick={(e) => e.stopPropagation()}>
+        <Link
+          href={`/products/current/${encodeURIComponent(row.id)}`}
+          onClick={(e) => e.stopPropagation()}
+        >
           {name}
         </Link>
       ),
     },
     {
-      title: t('products.current.table.price'),
-      dataIndex: 'price',
+      title: t("products.current.table.price"),
+      dataIndex: "price",
       width: 100,
-      render: (v: number) => v.toLocaleString('ar-SA'),
+      render: (v: number) => v.toLocaleString("ar-SA"),
     },
     {
-      title: t('products.current.table.stock'),
-      dataIndex: 'stockCount',
+      title: t("products.current.table.stock"),
+      dataIndex: "stockCount",
       width: 110,
-      render: (v: number) => v.toLocaleString('ar-SA'),
+      render: (v: number) => v.toLocaleString("ar-SA"),
     },
     {
-      title: t('products.current.table.productTotal'),
-      key: 'productTotal',
+      title: t("products.current.table.productTotal"),
+      key: "productTotal",
       width: 220,
       render: (_: unknown, row: ProductRow) => (
         <div style={{ fontSize: 12, lineHeight: 1.65 }}>
           <div>
-            <Typography.Text type="secondary">{t('products.current.table.totalPriceLine')}: </Typography.Text>
-            {row.salesTotal.toLocaleString('ar-SA')}
+            <Typography.Text type="secondary">
+              {t("products.current.table.totalPriceLine")}:{" "}
+            </Typography.Text>
+            {row.salesTotal.toLocaleString("ar-SA")}
           </div>
           <div>
-            <Typography.Text type="secondary">{t('products.current.table.purchaseCountLine')}: </Typography.Text>
-            {row.purchaseCount.toLocaleString('ar-SA')}
+            <Typography.Text type="secondary">
+              {t("products.current.table.purchaseCountLine")}:{" "}
+            </Typography.Text>
+            {row.purchaseCount.toLocaleString("ar-SA")}
           </div>
         </div>
       ),
     },
     {
-      title: t('products.current.table.status'),
-      dataIndex: 'status',
+      title: t("products.current.table.status"),
+      dataIndex: "status",
       width: 100,
       render: (status: ProductStatus) =>
-        status === 'active' ? (
+        status === "active" ? (
           <Tag
             style={{
               margin: 0,
               borderRadius: 999,
-              borderColor: '#bbf7d0',
-              color: '#15803d',
-              background: '#f0fdf4',
+              borderColor: "#bbf7d0",
+              color: "#15803d",
+              background: "#f0fdf4",
             }}
           >
-            {t('products.current.statusActive')}
+            {t("products.current.statusActive")}
           </Tag>
         ) : (
           <Tag
             style={{
               margin: 0,
               borderRadius: 999,
-              borderColor: '#fecaca',
-              color: '#b91c1c',
-              background: '#fef2f2',
+              borderColor: "#fecaca",
+              color: "#b91c1c",
+              background: "#fef2f2",
             }}
           >
-            {t('products.current.statusInactive')}
+            {t("products.current.statusInactive")}
           </Tag>
         ),
     },
     {
-      title: t('products.current.table.options'),
-      key: 'options',
+      title: t("products.current.table.options"),
+      key: "options",
       width: 220,
       render: (_: unknown, row: ProductRow) => (
         <Space size={6} wrap>
-          {circleAction(<EditOutlined />, '#0284c7', t('common.edit'), () =>
+          {circleAction(<EditOutlined />, "#0284c7", t("common.edit"), () =>
             router.push(`/products/current/${encodeURIComponent(row.id)}/edit`),
           )}
-          {circleAction(<VerticalAlignTopOutlined />, '#7c3aed', t('products.current.moveStock'))}
-          {circleAction(<EyeOutlined />, '#2563eb', t('products.current.view'), () =>
-            router.push(`/products/current/${encodeURIComponent(row.id)}`),
+          {circleAction(
+            <VerticalAlignTopOutlined />,
+            "#7c3aed",
+            t("products.current.moveStock"),
           )}
-          {circleAction(<PauseCircleOutlined />, '#ea580c', t('common.pending'))}
-          {circleAction(<DeleteOutlined />, '#db2777', t('common.delete'))}
+          {circleAction(
+            <EyeOutlined />,
+            "#2563eb",
+            t("products.current.view"),
+            () =>
+              router.push(`/products/current/${encodeURIComponent(row.id)}`),
+          )}
+          {circleAction(
+            <PauseCircleOutlined />,
+            "#ea580c",
+            t("common.pending"),
+          )}
+          {circleAction(<DeleteOutlined />, "#db2777", t("common.delete"))}
         </Space>
       ),
     },
@@ -208,28 +247,31 @@ export default function ProductsCurrentPage() {
     <div
       style={{
         width: 280,
-        background: '#fff',
+        background: "#fff",
         borderRadius: 12,
-        boxShadow: '0 6px 16px rgba(0,0,0,0.12)',
-        overflow: 'hidden',
-        border: '1px solid #f0f0f0',
+        boxShadow: "0 6px 16px rgba(0,0,0,0.12)",
+        overflow: "hidden",
+        border: "1px solid #f0f0f0",
       }}
     >
-      <div style={{ padding: 8, background: '#f5f5f5' }}>
-        <Input prefix={<SearchOutlined style={{ color: '#999' }} />} allowClear />
+      <div style={{ padding: 8, background: "#f5f5f5" }}>
+        <Input
+          prefix={<SearchOutlined style={{ color: "#999" }} />}
+          allowClear
+        />
       </div>
       <div
         style={{
-          background: '#5dbebd',
-          color: '#fff',
-          padding: '10px 16px',
+          background: "#5dbebd",
+          color: "#fff",
+          padding: "10px 16px",
           fontWeight: 600,
           fontSize: 14,
         }}
       >
-        {t('products.current.actions')}
+        {t("products.current.actions")}
       </div>
-      <div style={{ padding: '4px 0' }}>
+      <div style={{ padding: "4px 0" }}>
         {actionMenuItems.map((item) => (
           <div
             key={item.key}
@@ -237,9 +279,9 @@ export default function ProductsCurrentPage() {
             tabIndex={0}
             className="projects-actions-menu-item"
             style={{
-              padding: '10px 16px',
-              cursor: 'pointer',
-              color: item.danger ? '#cf1322' : undefined,
+              padding: "10px 16px",
+              cursor: "pointer",
+              color: item.danger ? "#cf1322" : undefined,
             }}
           >
             {item.label}
@@ -252,100 +294,142 @@ export default function ProductsCurrentPage() {
   return (
     <div>
       <PageBreadcrumb
-        title={t('sidebar.productsCurrent')}
-        subtitle={t('dashboard.welcome')}
+        title={t("sidebar.productsCurrent")}
+        subtitle={t("dashboard.welcome")}
         items={[
-          { label: t('common.dashboard'), href: '/dashboard' },
-          { label: t('sidebar.products') },
-          { label: t('sidebar.productsCurrent') },
+          { label: t("common.dashboard"), href: "/dashboard" },
+          { label: t("sidebar.products") },
+          { label: t("sidebar.productsCurrent") },
         ]}
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
         <div
           style={{
-            display: 'flex',
-            flexWrap: 'wrap',
+            display: "flex",
+            flexWrap: "wrap",
             gap: 12,
-            alignItems: 'center',
-            justifyContent: 'space-between',
+            alignItems: "center",
+            justifyContent: "space-between",
             marginBottom: 12,
           }}
         >
           <Typography.Title level={4} style={{ margin: 0 }}>
-            {t('sidebar.productsCurrent')}
+            {t("sidebar.productsCurrent")}
           </Typography.Title>
           <Space wrap size={8}>
-            <Dropdown dropdownRender={() => actionsDropdown} trigger={['click']} placement="bottomLeft">
+            <Dropdown
+              dropdownRender={() => actionsDropdown}
+              trigger={["click"]}
+              placement="bottomLeft"
+            >
               <Button style={{ minWidth: 110 }}>
-                {t('products.current.actions')} <DownOutlined />
+                {t("products.current.actions")} <DownOutlined />
               </Button>
             </Dropdown>
             <Button
               icon={<FilterOutlined />}
-              style={filterOpen ? { ...secondaryBtnStyle, borderColor: '#00838f' } : secondaryBtnStyle}
+              style={
+                filterOpen
+                  ? { ...secondaryBtnStyle, borderColor: "#00838f" }
+                  : secondaryBtnStyle
+              }
               onClick={() => setFilterOpen((o) => !o)}
             >
-              {t('products.current.filterResults')}
+              {t("products.current.filterResults")}
             </Button>
             <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
-              {t('products.current.importExcel')}
+              {t("products.current.importExcel")}
             </Button>
             <Button icon={<SortAscendingOutlined />} style={secondaryBtnStyle}>
-              {t('products.current.sortProducts')}
+              {t("products.current.sortProducts")}
             </Button>
-            <Link href="/products/add" style={{ display: 'inline-flex' }}>
+            <Link href="/products/add" style={{ display: "inline-flex" }}>
               <Button type="primary" icon={<PlusOutlined />}>
-                {t('products.current.addProduct')}
+                {t("products.current.addProduct")}
               </Button>
             </Link>
           </Space>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 12,
-            alignItems: 'center',
-            marginBottom: filterOpen ? 16 : 12,
-          }}
-        >
+        <ListActionToolbar filterOpen={filterOpen}>
           <Space wrap size={8}>
-            <Button type="primary" icon={<MenuOutlined />} size="small" style={{ minWidth: 36 }} />
-            <Button icon={<ExportOutlined />}>{t('products.current.exportExcel')}</Button>
+            <Button
+              type="primary"
+              icon={<MenuOutlined />}
+              size="small"
+              style={{ minWidth: 36 }}
+            />
+            <Button icon={<ExportOutlined />}>
+              {t("products.current.exportExcel")}
+            </Button>
           </Space>
-        </div>
+        </ListActionToolbar>
 
         {filterOpen && (
-          <Card size="small" style={{ marginBottom: 16, background: '#fafafa', borderColor: '#f0f0f0' }} styles={{ body: { padding: 16 } }}>
+          <Card
+            size="small"
+            style={{
+              marginBottom: 16,
+              background: "#fafafa",
+              borderColor: "#f0f0f0",
+            }}
+            styles={{ body: { padding: 16 } }}
+          >
             <Row gutter={[12, 12]}>
               <Col xs={24} sm={12} md={8} lg={6}>
-                <Input placeholder={t('products.current.filter.keyword')} allowClear />
+                <Input
+                  placeholder={t("products.current.filter.keyword")}
+                  allowClear
+                />
               </Col>
               <Col xs={24} sm={12} md={8} lg={6}>
-                <Select placeholder={t('products.current.filter.category')} allowClear style={{ width: '100%' }} />
+                <Select
+                  placeholder={t("products.current.filter.category")}
+                  allowClear
+                  style={{ width: "100%" }}
+                />
               </Col>
               <Col xs={24} sm={12} md={8} lg={6}>
-                <Select placeholder={t('products.current.filter.status')} allowClear style={{ width: '100%' }} />
+                <Select
+                  placeholder={t("products.current.filter.status")}
+                  allowClear
+                  style={{ width: "100%" }}
+                />
               </Col>
             </Row>
             <Row gutter={[12, 12]} style={{ marginTop: 12 }}>
               <Col xs={24} sm={12} md={8} lg={6}>
-                <DatePicker placeholder={t('products.current.filter.fromDate')} style={{ width: '100%' }} />
+                <DatePicker
+                  placeholder={t("products.current.filter.fromDate")}
+                  style={{ width: "100%" }}
+                />
               </Col>
               <Col xs={24} sm={12} md={8} lg={6}>
-                <DatePicker placeholder={t('products.current.filter.toDate')} style={{ width: '100%' }} />
+                <DatePicker
+                  placeholder={t("products.current.filter.toDate")}
+                  style={{ width: "100%" }}
+                />
               </Col>
               <Col xs={24} sm={12} md={8} lg={6}>
-                <Input placeholder={t('products.current.filter.priceFrom')} inputMode="decimal" />
+                <Input
+                  placeholder={t("products.current.filter.priceFrom")}
+                  inputMode="decimal"
+                />
               </Col>
               <Col xs={24} sm={12} md={8} lg={6}>
-                <Input placeholder={t('products.current.filter.priceTo')} inputMode="decimal" />
+                <Input
+                  placeholder={t("products.current.filter.priceTo")}
+                  inputMode="decimal"
+                />
               </Col>
               <Col xs={24} sm={12} md={8} lg={6}>
-                <Button type="primary" icon={<SearchOutlined />} style={{ background: '#1e40af', width: '100%' }}>
-                  {t('products.current.filter.search')}
+                <Button
+                  type="primary"
+                  icon={<SearchOutlined />}
+                  style={{ background: "#1e40af", width: "100%" }}
+                >
+                  {t("products.current.filter.search")}
                 </Button>
               </Col>
             </Row>
@@ -375,7 +459,7 @@ export default function ProductsCurrentPage() {
             },
           }}
           paginationShowTotal={(tot, range) =>
-            t('products.current.paginationTotal', {
+            t("products.current.paginationTotal", {
               from: range[0],
               to: range[1],
               total: tot,
@@ -384,10 +468,10 @@ export default function ProductsCurrentPage() {
           onRow={(record) => ({
             onClick: (e) => {
               const el = e.target as HTMLElement;
-              if (el.closest('a, button, .ant-checkbox-wrapper, label')) return;
+              if (el.closest("a, button, .ant-checkbox-wrapper, label")) return;
               router.push(`/products/current/${encodeURIComponent(record.id)}`);
             },
-            style: { cursor: 'pointer' },
+            style: { cursor: "pointer" },
           })}
         />
       </Card>

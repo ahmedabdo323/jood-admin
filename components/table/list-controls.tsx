@@ -94,15 +94,34 @@ export function CircleIconActionButton({
   );
 }
 
-export function ListActionToolbar({ children }: { children: React.ReactNode }) {
+export interface ListActionToolbarProps {
+  children: React.ReactNode;
+  /** Larger bottom margin when the filter panel is expanded */
+  filterOpen?: boolean;
+  /** e.g. `flex-end` for actions aligned to the inline end (LTR/RTL aware with `end`) */
+  justifyContent?: React.CSSProperties["justifyContent"];
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export function ListActionToolbar({
+  children,
+  filterOpen = false,
+  justifyContent,
+  className,
+  style,
+}: ListActionToolbarProps) {
   return (
     <div
+      className={className}
       style={{
         display: "flex",
         flexWrap: "wrap",
         gap: 12,
         alignItems: "center",
-        marginBottom: 12,
+        marginBottom: filterOpen ? 16 : 12,
+        ...(justifyContent != null ? { justifyContent } : {}),
+        ...style,
       }}
     >
       {children}

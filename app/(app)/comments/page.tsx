@@ -230,8 +230,7 @@ export default function CommentsPage() {
           </Space>
         </div>
 
-        {/* Toolbar */}
-        <ListActionToolbar>
+        <ListActionToolbar filterOpen={filterOpen}>
           <Space wrap size={8}>
             <Button
               type="primary"

@@ -15,6 +15,7 @@ import { PageBreadcrumb } from "@/components/layout";
 import {
   CircleIconActionButton,
   DataTable,
+  ListActionToolbar,
   SecondaryActionButton,
 } from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
@@ -130,16 +131,7 @@ export default function AffiliateCoordinatorsPage() {
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 12,
-            marginBottom: 12,
-          }}
-        >
+        <ListActionToolbar justifyContent="space-between">
           <Space wrap size={8}>
             <Button
               type="primary"
@@ -181,7 +173,7 @@ export default function AffiliateCoordinatorsPage() {
             placeholder={t("comments.search")}
             prefix={<SearchOutlined style={{ color: "#999" }} />}
           />
-        </div>
+        </ListActionToolbar>
 
         <DataTable<CoordinatorRow>
           noCard
