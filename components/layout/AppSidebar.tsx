@@ -57,7 +57,9 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/donor-campaigns/add",
     "/donations/operations",
     "/donations/detailed-report",
+    "/donations/current-deductions",
     "/donations/supervisor-report",
+    "/donations/required-reports",
     "/transfers",
     "/statistics",
     "/abandoned-carts",
@@ -158,25 +160,6 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
       ],
     },
     {
-      key: "donations-menu",
-      icon: <HeartFilled />,
-      label: t("sidebar.donations"),
-      children: [
-        {
-          key: "/donations/operations",
-          label: t("sidebar.donationsOperations"),
-        },
-        {
-          key: "/donations/detailed-report",
-          label: t("sidebar.donationsDetailedReport"),
-        },
-        {
-          key: "/donations/supervisor-report",
-          label: t("sidebar.donationsSupervisorReport"),
-        },
-      ],
-    },
-    {
       key: "campaigns-menu",
       icon: <HeartOutlined />,
       label: t("sidebar.donorCampaigns"),
@@ -191,6 +174,34 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
         },
       ],
     },
+    {
+      key: "donations-menu",
+      icon: <HeartFilled />,
+      label: t("sidebar.donations"),
+      children: [
+        {
+          key: "/donations/operations",
+          label: t("sidebar.donationsOperations"),
+        },
+        {
+          key: "/donations/detailed-report",
+          label: t("sidebar.donationsDetailedReport"),
+        },
+        {
+          key: "/donations/current-deductions",
+          label: t("sidebar.donationsCurrentDeductions"),
+        },
+        {
+          key: "/donations/supervisor-report",
+          label: t("sidebar.donationsSupervisorReport"),
+        },
+        {
+          key: "/donations/required-reports",
+          label: t("sidebar.donationsRequiredReports"),
+        },
+      ],
+    },
+
     {
       key: "transfers-menu",
       icon: <SwapOutlined />,

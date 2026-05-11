@@ -3,24 +3,18 @@
 import React, { useMemo, useState } from "react";
 import { Button, Card, Col, Input, Row, Select, Space, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import {
-  FilterOutlined,
-  SearchOutlined,
-  FileExcelOutlined,
-} from "@ant-design/icons";
+import { SearchOutlined, FileExcelOutlined } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
-import { DataTable, ListActionToolbar } from "@/components/table";
+import {
+  DataTable,
+  FilterToggleButton,
+  SecondaryActionButton,
+} from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
 import {
   buildDetailedDonations,
   type DetailedDonationRow,
 } from "@/lib/donations-mock";
-
-const secondaryBtnStyle: React.CSSProperties = {
-  borderColor: "#b2ebf2",
-  color: "#00838f",
-  background: "#e0f7fa",
-};
 
 export default function DetailedDonationsReportPage() {
   const { t } = useLocale();
@@ -124,43 +118,16 @@ export default function DetailedDonationsReportPage() {
             {t("donations.detailed.title")}
           </Typography.Title>
           <Space wrap size={8}>
-            <Button
-              icon={<FilterOutlined />}
-              style={
-                filterOpen
-                  ? { ...secondaryBtnStyle, borderColor: "#00838f" }
-                  : secondaryBtnStyle
-              }
-              onClick={() => setFilterOpen((o) => !o)}
-            >
-              {t("donations.detailed.filterResults")}
-            </Button>
+            <FilterToggleButton
+              open={filterOpen}
+              label={t("donations.detailed.filterResults")}
+              onToggle={() => setFilterOpen((o) => !o)}
+            />
+            <SecondaryActionButton icon={<FileExcelOutlined />}>
+              {t("donations.detailed.exportExcel")}
+            </SecondaryActionButton>
           </Space>
         </div>
-
-        <ListActionToolbar filterOpen={filterOpen}>
-          <Space wrap size={8}>
-            <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
-              {t("donations.detailed.exportExcel")}
-            </Button>
-            <Select
-              defaultValue={10}
-              style={{ width: 80 }}
-              options={[
-                { value: 10, label: "10" },
-                { value: 25, label: "25" },
-                { value: 50, label: "50" },
-              ]}
-              onChange={(v) => {
-                setPageSize(v);
-                setPage(1);
-              }}
-            />
-            <Typography.Text type="secondary">
-              {t("donations.detailed.showEntries")}
-            </Typography.Text>
-          </Space>
-        </ListActionToolbar>
 
         {filterOpen && (
           <Card

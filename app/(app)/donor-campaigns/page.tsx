@@ -264,27 +264,12 @@ export default function DonorCampaignsPage() {
           </Space>
         </div>
 
-        <ListActionToolbar filterOpen={filterOpen}>
+        <ListActionToolbar filterOpen={filterOpen} justifyContent="end">
           <Space wrap size={8}>
             <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
               {t("campaigns.exportExcel")}
             </Button>
-            <Select
-              defaultValue={10}
-              style={{ width: 80 }}
-              options={[
-                { value: 10, label: "10" },
-                { value: 25, label: "25" },
-                { value: 50, label: "50" },
-              ]}
-              onChange={(v) => {
-                setPageSize(v);
-                setPage(1);
-              }}
-            />
-            <Typography.Text type="secondary">
-              {t("campaigns.showEntries")}
-            </Typography.Text>
+          
           </Space>
         </ListActionToolbar>
 

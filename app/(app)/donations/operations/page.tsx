@@ -14,7 +14,6 @@ import {
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
-  FilterOutlined,
   SearchOutlined,
   FileExcelOutlined,
   EditOutlined,
@@ -23,50 +22,18 @@ import {
   InfoCircleOutlined,
 } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
-import { DataTable, ListActionToolbar } from "@/components/table";
+import {
+  CircleIconActionButton,
+  DataTable,
+  FilterToggleButton,
+  SecondaryActionButton,
+} from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
 import {
   buildDonations,
   type DonationRow,
   type DonationStatus,
 } from "@/lib/donations-mock";
-
-const secondaryBtnStyle: React.CSSProperties = {
-  borderColor: "#b2ebf2",
-  color: "#00838f",
-  background: "#e0f7fa",
-};
-
-const circleAction = (
-  icon: React.ReactNode,
-  color: string,
-  title: string,
-  onClick?: (e: React.MouseEvent) => void,
-) => (
-  <Button
-    type="text"
-    size="small"
-    title={title}
-    icon={icon}
-    onClick={(e) => {
-      e.stopPropagation();
-      onClick?.(e);
-    }}
-    style={{
-      width: 32,
-      height: 32,
-      minWidth: 32,
-      borderRadius: "50%",
-      padding: 0,
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      color,
-      border: `1px solid ${color}33`,
-      background: `${color}14`,
-    }}
-  />
-);
 
 export default function DonationOperationsPage() {
   const { t } = useLocale();
@@ -181,7 +148,11 @@ export default function DonationOperationsPage() {
       width: 100,
       render: () => (
         <Space size={6}>
-          {circleAction(<EditOutlined />, "#0284c7", t("common.edit"))}
+          <CircleIconActionButton
+            icon={<EditOutlined />}
+            color="#0284c7"
+            title={t("common.edit")}
+          />
         </Space>
       ),
     },
@@ -189,23 +160,25 @@ export default function DonationOperationsPage() {
       title: t("donations.ops.table.receipt"),
       key: "receipt",
       width: 80,
-      render: () =>
-        circleAction(
-          <FilePdfOutlined />,
-          "#7c3aed",
-          t("donations.ops.receipt"),
-        ),
+      render: () => (
+        <CircleIconActionButton
+          icon={<FilePdfOutlined />}
+          color="#7c3aed"
+          title={t("donations.ops.receipt")}
+        />
+      ),
     },
     {
       title: t("donations.ops.table.updateStatus"),
       key: "updateStatus",
       width: 130,
-      render: () =>
-        circleAction(
-          <SyncOutlined />,
-          "#ea580c",
-          t("donations.ops.updateStatus"),
-        ),
+      render: () => (
+        <CircleIconActionButton
+          icon={<SyncOutlined />}
+          color="#ea580c"
+          title={t("donations.ops.updateStatus")}
+        />
+      ),
     },
   ];
 
@@ -235,46 +208,19 @@ export default function DonationOperationsPage() {
             {t("donations.ops.title")}
           </Typography.Title>
           <Space wrap size={8}>
-            <Button style={secondaryBtnStyle} icon={<InfoCircleOutlined />}>
+            <SecondaryActionButton icon={<InfoCircleOutlined />}>
               {t("donations.ops.myserQuery")}
-            </Button>
-            <Button
-              icon={<FilterOutlined />}
-              style={
-                filterOpen
-                  ? { ...secondaryBtnStyle, borderColor: "#00838f" }
-                  : secondaryBtnStyle
-              }
-              onClick={() => setFilterOpen((o) => !o)}
-            >
-              {t("donations.ops.filterResults")}
-            </Button>
+            </SecondaryActionButton>
+            <FilterToggleButton
+              open={filterOpen}
+              label={t("donations.ops.filterResults")}
+              onToggle={() => setFilterOpen((o) => !o)}
+            />
+            <SecondaryActionButton icon={<FileExcelOutlined />}>
+              {t("donations.ops.exportExcel")}
+            </SecondaryActionButton>
           </Space>
         </div>
-
-        <ListActionToolbar filterOpen={filterOpen}>
-          <Space wrap size={8}>
-            <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
-              {t("donations.ops.exportExcel")}
-            </Button>
-            <Select
-              defaultValue={10}
-              style={{ width: 80 }}
-              options={[
-                { value: 10, label: "10" },
-                { value: 25, label: "25" },
-                { value: 50, label: "50" },
-              ]}
-              onChange={(v) => {
-                setPageSize(v);
-                setPage(1);
-              }}
-            />
-            <Typography.Text type="secondary">
-              {t("donations.ops.showEntries")}
-            </Typography.Text>
-          </Space>
-        </ListActionToolbar>
 
         {filterOpen && (
           <Card
