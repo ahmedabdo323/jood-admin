@@ -6,6 +6,8 @@ import type { TableProps } from "antd";
 import { SearchOutlined, ReloadOutlined } from "@ant-design/icons";
 import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { useLocale } from "@/providers/locale-provider";
+import { ColumnToggle } from "./ColumnToggle";
+import { useColumnVisibility } from "./useColumnVisibility";
 
 export interface DataTablePagination {
   current: number;
@@ -46,6 +48,10 @@ interface DataTableProps<T> {
     total: number,
     range: [number, number],
   ) => React.ReactNode;
+  /** When set, shows column visibility control and persists hidden columns under this id. */
+  tableId?: string;
+  /** Column keys that must stay visible (see `getColumnKey` in useColumnVisibility). */
+  lockedColumnKeys?: string[];
 }
 
 export function DataTable<T extends Record<string, any>>({
@@ -72,8 +78,19 @@ export function DataTable<T extends Record<string, any>>({
   components,
   noCard = false,
   paginationShowTotal,
+  tableId,
+  lockedColumnKeys = [],
 }: DataTableProps<T>) {
   const { t } = useLocale();
+
+  const {
+    allKeys,
+    columnLabels,
+    hiddenKeys,
+    setHiddenKeys,
+    resetVisibility,
+    filteredColumns,
+  } = useColumnVisibility(tableId, columns, lockedColumnKeys);
 
   const tablePagination: TablePaginationConfig | false = useMemo(() => {
     if (pagination === false) return false;
@@ -126,10 +143,30 @@ export function DataTable<T extends Record<string, any>>({
     </div>
   );
 
+  const columnToggleRow =
+    tableId && allKeys.length > 0 ? (
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "flex-end",
+          marginBottom: 8,
+        }}
+      >
+        <ColumnToggle
+          allKeys={allKeys}
+          columnLabels={columnLabels}
+          lockedColumnKeys={lockedColumnKeys}
+          hiddenKeys={hiddenKeys}
+          setHiddenKeys={setHiddenKeys}
+          resetVisibility={resetVisibility}
+        />
+      </div>
+    ) : null;
+
   const tableEl = (
     <Table
       className={tableClassName}
-      columns={columns}
+      columns={filteredColumns}
       dataSource={dataSource}
       rowKey={rowKey}
       loading={loading}
@@ -155,6 +192,7 @@ export function DataTable<T extends Record<string, any>>({
     return (
       <>
         {toolbar}
+        {columnToggleRow}
         {tableEl}
       </>
     );
@@ -173,6 +211,7 @@ export function DataTable<T extends Record<string, any>>({
       style={{ borderRadius: 8, ...cardStyle }}
     >
       {toolbar}
+      {columnToggleRow}
       {tableEl}
     </Card>
   );

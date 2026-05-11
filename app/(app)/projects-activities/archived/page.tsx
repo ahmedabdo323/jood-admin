@@ -35,7 +35,6 @@ import {
   FilterOutlined,
   FileExcelOutlined,
   SortAscendingOutlined,
-  MenuOutlined,
   ExportOutlined,
   SearchOutlined,
   EditOutlined,
@@ -437,12 +436,6 @@ export default function ProjectsArchivedPage() {
             <Button icon={<ExportOutlined />}>
               {t("projects.archived.actionsMenu.exportList")}
             </Button>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
           </Space>
         </ListActionToolbar>
 
@@ -548,6 +541,8 @@ export default function ProjectsArchivedPage() {
           >
             <DataTable<ArchivedProjectRow>
               noCard
+              tableId="projects-archived"
+              lockedColumnKeys={["options"]}
               rowKey="id"
               size="middle"
               components={{ body: { row: DraggableRow } }}

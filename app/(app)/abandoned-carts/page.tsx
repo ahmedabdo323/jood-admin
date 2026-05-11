@@ -77,10 +77,7 @@ export default function AbandonedCartsPage() {
       <PageBreadcrumb
         title={t("sidebar.abandonedCarts")}
         subtitle={t("abandonedCarts.subtitle")}
-        items={[
-          { label: t("common.home"), href: "/dashboard" },
-          { label: t("sidebar.abandonedCarts") },
-        ]}
+        items={[{ label: t("sidebar.abandonedCarts") }]}
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
@@ -161,6 +158,7 @@ export default function AbandonedCartsPage() {
         {/* Data Table */}
         <DataTable<AbandonedCartRow>
           noCard
+          tableId="abandoned-carts"
           rowKey="id"
           size="middle"
           columns={columns}

@@ -161,7 +161,6 @@ export default function AffiliateArchivedLinksPage() {
         title={t("sidebar.adLinksArchived")}
         subtitle={t("affiliate.archivedLinks.subtitle")}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           { label: t("sidebar.adLinks") },
           { label: t("sidebar.adLinksArchived") },
         ]}
@@ -240,6 +239,8 @@ export default function AffiliateArchivedLinksPage() {
 
         <DataTable<ArchivedLinkRow>
           noCard
+          tableId="affiliate-archived-links"
+          lockedColumnKeys={["options"]}
           rowKey="id"
           size="middle"
           rowSelection={{

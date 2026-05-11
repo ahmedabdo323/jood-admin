@@ -72,7 +72,6 @@ export default function WebsitePagesPage() {
       <PageBreadcrumb
         title={t("sidebar.websitePages")}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           { label: t("sidebar.website") },
           { label: t("sidebar.websitePages") },
         ]}

@@ -41,7 +41,6 @@ export default function GiftsAddPage() {
         title={t('gifts.current.addPageTitle')}
         subtitle={t('gifts.current.addPageSubtitle')}
         items={[
-          { label: t('common.dashboard'), href: '/dashboard' },
           { label: t('sidebar.gifts') },
           { label: t('sidebar.giftsCurrent'), href: '/gifts/current' },
           { label: t('sidebar.giftsAdd') },

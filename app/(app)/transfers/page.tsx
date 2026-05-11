@@ -92,7 +92,6 @@ export default function TransfersListPage() {
         title={t("sidebar.transfersList")}
         subtitle={t("transfers.subtitle")}
         items={[
-          { label: t("common.dashboard"), href: "/dashboard" },
           { label: t("sidebar.transfers") },
           { label: t("sidebar.transfersList") },
         ]}
@@ -235,6 +234,7 @@ export default function TransfersListPage() {
 
         <DataTable<TransferRow>
           noCard
+          tableId="transfers"
           rowKey="id"
           size="middle"
           columns={columns}

@@ -35,7 +35,6 @@ import {
   FilterOutlined,
   FileExcelOutlined,
   PlusOutlined,
-  MenuOutlined,
   ExportOutlined,
   SearchOutlined,
   EditOutlined,
@@ -426,12 +425,6 @@ export default function GiftsCurrentPage() {
             <Button icon={<ExportOutlined />}>
               {t("gifts.current.exportExcel")}
             </Button>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
           </Space>
         </ListActionToolbar>
 
@@ -537,6 +530,8 @@ export default function GiftsCurrentPage() {
           >
             <DataTable<GiftRow>
               noCard
+              tableId="gifts-current"
+              lockedColumnKeys={["options"]}
               rowKey="id"
               size="middle"
               components={{ body: { row: DraggableRow } }}
@@ -575,7 +570,9 @@ export default function GiftsCurrentPage() {
                   ) {
                     return;
                   }
-                  router.push(`/gifts/current/${encodeURIComponent(record.id)}`);
+                  router.push(
+                    `/gifts/current/${encodeURIComponent(record.id)}`,
+                  );
                 },
                 style: { cursor: "pointer" },
               })}

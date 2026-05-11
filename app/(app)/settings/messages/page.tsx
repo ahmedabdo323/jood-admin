@@ -16,7 +16,6 @@ import type { ColumnsType } from "antd/es/table";
 import {
   DownOutlined,
   EditOutlined,
-  MenuOutlined,
   PauseOutlined,
   SearchOutlined,
 } from "@ant-design/icons";
@@ -141,16 +140,6 @@ export default function SettingsMessagesPage() {
               </Space>
 
               <Space wrap size={8}>
-                <Button
-                  type="primary"
-                  icon={<MenuOutlined />}
-                  size="small"
-                  style={{
-                    minWidth: 36,
-                    background: "#13b8bc",
-                    borderColor: "#13b8bc",
-                  }}
-                />
                 <Button>{t("settings.messages.exportExcel")}</Button>
                 <Select
                   value={pageSize}
@@ -171,6 +160,8 @@ export default function SettingsMessagesPage() {
 
             <DataTable<SettingsMessageRow>
               noCard
+              tableId="settings-messages"
+              lockedColumnKeys={["actions"]}
               rowKey="id"
               size="middle"
               columns={columns}

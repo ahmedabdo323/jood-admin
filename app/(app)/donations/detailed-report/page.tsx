@@ -104,7 +104,6 @@ export default function DetailedDonationsReportPage() {
         title={t("sidebar.donationsDetailedReport")}
         subtitle={t("donations.detailed.subtitle")}
         items={[
-          { label: t("common.dashboard"), href: "/dashboard" },
           { label: t("sidebar.donations") },
           { label: t("sidebar.donationsDetailedReport") },
         ]}
@@ -209,6 +208,7 @@ export default function DetailedDonationsReportPage() {
 
         <DataTable<DetailedDonationRow>
           noCard
+          tableId="donations-detailed-report"
           rowKey="id"
           size="middle"
           columns={columns}

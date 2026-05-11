@@ -51,7 +51,6 @@ export default function GiftEditPage() {
           title={t('gifts.current.detailNotFound')}
           subtitle={t('dashboard.welcome')}
           items={[
-            { label: t('common.dashboard'), href: '/dashboard' },
             { label: t('sidebar.gifts') },
             { label: t('sidebar.giftsCurrent'), href: '/gifts/current' },
             { label: id || '—' },
@@ -75,7 +74,6 @@ export default function GiftEditPage() {
         title={t('gifts.current.editPageTitle')}
         subtitle={gift.name}
         items={[
-          { label: t('common.dashboard'), href: '/dashboard' },
           { label: t('sidebar.gifts') },
           { label: t('sidebar.giftsCurrent'), href: '/gifts/current' },
           { label: gift.name, href: `/gifts/current/${encodeURIComponent(id)}` },

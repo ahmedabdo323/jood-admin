@@ -88,6 +88,8 @@ export default function UsersPermissionsPage() {
       rowKey="id"
       showCsv
       scrollX={1000}
+      tableId="users-permissions"
+      lockedColumnKeys={["actions"]}
       listKeyPrefix="usersPermissions.list"
       exportLabelKey="usersPermissions.list.excel"
       menuButtonStyle={{ background: "#13b8bc" }}

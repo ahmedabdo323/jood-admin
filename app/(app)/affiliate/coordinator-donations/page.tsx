@@ -7,7 +7,6 @@ import {
   DollarOutlined,
   FileExcelOutlined,
   HeartFilled,
-  MenuOutlined,
   SearchOutlined,
 } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
@@ -144,7 +143,6 @@ export default function AffiliateCoordinatorDonationsPage() {
         title={t("sidebar.adLinksCoordinatorDonations")}
         subtitle={t("affiliate.coordinatorDonations.subtitle")}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           { label: t("sidebar.adLinks") },
           { label: t("sidebar.adLinksCoordinatorDonations") },
         ]}
@@ -240,12 +238,6 @@ export default function AffiliateCoordinatorDonationsPage() {
 
         <ListActionToolbar>
           <Space wrap size={8}>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
             <SecondaryActionButton icon={<FileExcelOutlined />}>
               {t("transfers.exportExcel")}
             </SecondaryActionButton>
@@ -270,6 +262,7 @@ export default function AffiliateCoordinatorDonationsPage() {
 
         <DataTable<CoordinatorDonationRow>
           noCard
+          tableId="affiliate-coordinator-donations"
           rowKey="id"
           size="middle"
           columns={columns}

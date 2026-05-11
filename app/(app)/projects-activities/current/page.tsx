@@ -36,7 +36,6 @@ import {
   FileExcelOutlined,
   SortAscendingOutlined,
   PlusOutlined,
-  MenuOutlined,
   ExportOutlined,
   SearchOutlined,
   EditOutlined,
@@ -428,12 +427,6 @@ export default function ProjectsCurrentPage() {
             <Button icon={<ExportOutlined />}>
               {t("projects.current.exportExcel")}
             </Button>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
           </Space>
         </ListActionToolbar>
 
@@ -539,6 +532,8 @@ export default function ProjectsCurrentPage() {
           >
             <DataTable<ProjectRow>
               noCard
+              tableId="projects-current"
+              lockedColumnKeys={["options"]}
               rowKey="id"
               size="middle"
               components={{ body: { row: DraggableRow } }}

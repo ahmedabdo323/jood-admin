@@ -14,7 +14,6 @@ export default function WebsiteMainStatisticsPage() {
       <PageBreadcrumb
         title={t("sidebar.mainStatistics")}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           { label: t("sidebar.website") },
           { label: t("sidebar.mainStatistics") },
         ]}

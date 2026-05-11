@@ -22,7 +22,6 @@ export function CorrespondencePageLayout({
       <PageBreadcrumb
         title={t(titleKey)}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           {
             label: t("sidebar.correspondence"),
             href: "/correspondence/bulk-message",

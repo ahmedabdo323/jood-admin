@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Button, Card, Select, Space, Tag, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { EditOutlined, MenuOutlined } from "@ant-design/icons";
+import { EditOutlined } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
 import {
   CircleIconActionButton,
@@ -122,12 +122,6 @@ export default function RequestsComplaintsPage() {
 
         <ListActionToolbar>
           <Space wrap size={8}>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
             <SecondaryActionButton>
               {t("requests.list.exportExcel")}
             </SecondaryActionButton>
@@ -150,6 +144,8 @@ export default function RequestsComplaintsPage() {
 
         <DataTable<ComplaintRow>
           noCard
+          tableId="requests-complaints"
+          lockedColumnKeys={["actions"]}
           rowKey="id"
           size="middle"
           columns={columns}

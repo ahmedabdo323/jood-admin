@@ -195,7 +195,6 @@ export default function SupervisorReportPage() {
         title={t('sidebar.donationsSupervisorReport')}
         subtitle={t('donations.supervisor.subtitle')}
         items={[
-          { label: t('common.dashboard'), href: '/dashboard' },
           { label: t('sidebar.donations') },
           { label: t('sidebar.donationsSupervisorReport') },
         ]}

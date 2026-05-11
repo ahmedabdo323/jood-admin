@@ -262,6 +262,7 @@ export function CorrespondenceHistoryPanel() {
 
         <DataTable<CorrespondenceSingleHistoryRow>
           noCard
+          tableId="correspondence-history-single"
           rowKey="id"
           columns={singleColumns}
           dataSource={pagedSingleRows}
@@ -321,6 +322,7 @@ export function CorrespondenceHistoryPanel() {
 
         <DataTable<CorrespondenceBulkHistoryRow>
           noCard
+          tableId="correspondence-history-bulk"
           rowKey="id"
           columns={bulkColumns}
           dataSource={pagedBulkRows}

@@ -5,7 +5,6 @@ import { Button, Card, Input, Select, Space, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
   CloseCircleOutlined,
-  MenuOutlined,
   SearchOutlined,
   StarFilled,
   StarOutlined,
@@ -180,10 +179,7 @@ export default function RatingsPage() {
       <PageBreadcrumb
         title={t("sidebar.ratings")}
         subtitle={t("ratings.subtitle")}
-        items={[
-          { label: t("common.home"), href: "/dashboard" },
-          { label: t("sidebar.ratings") },
-        ]}
+        items={[{ label: t("sidebar.ratings") }]}
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
@@ -217,12 +213,6 @@ export default function RatingsPage() {
 
         <ListActionToolbar>
           <Space wrap size={8}>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
             <SecondaryActionButton>
               {t("ratings.exportExcel")}
             </SecondaryActionButton>
@@ -245,6 +235,8 @@ export default function RatingsPage() {
 
         <DataTable<RatingRow>
           noCard
+          tableId="ratings"
+          lockedColumnKeys={["actions"]}
           rowKey="id"
           size="middle"
           columns={columns}

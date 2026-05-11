@@ -224,10 +224,7 @@ export default function DonorCampaignsPage() {
       <PageBreadcrumb
         title={t("sidebar.donorCampaigns")}
         subtitle={t("campaigns.subtitle")}
-        items={[
-          { label: t("common.dashboard"), href: "/dashboard" },
-          { label: t("sidebar.donorCampaigns") },
-        ]}
+        items={[{ label: t("sidebar.donorCampaigns") }]}
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
@@ -245,6 +242,14 @@ export default function DonorCampaignsPage() {
             {t("campaigns.listTitle")}
           </Typography.Title>
           <Space wrap size={8}>
+            <Link
+              href="/donor-campaigns/add"
+              style={{ display: "inline-flex" }}
+            >
+              <Button type="primary" icon={<PlusOutlined />}>
+                {t("campaigns.addCampaign")}
+              </Button>
+            </Link>
             <Button
               icon={<FilterOutlined />}
               style={
@@ -256,14 +261,6 @@ export default function DonorCampaignsPage() {
             >
               {t("campaigns.filterResults")}
             </Button>
-            <Link
-              href="/donor-campaigns/add"
-              style={{ display: "inline-flex" }}
-            >
-              <Button type="primary" icon={<PlusOutlined />}>
-                {t("campaigns.addCampaign")}
-              </Button>
-            </Link>
           </Space>
         </div>
 
@@ -348,6 +345,8 @@ export default function DonorCampaignsPage() {
 
         <DataTable<CampaignRow>
           noCard
+          tableId="donor-campaigns"
+          lockedColumnKeys={["options"]}
           rowKey="id"
           size="middle"
           rowSelection={{

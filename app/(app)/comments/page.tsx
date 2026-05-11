@@ -8,7 +8,6 @@ import {
   PauseOutlined,
   DeleteOutlined,
   LinkOutlined,
-  MenuOutlined,
   ExportOutlined,
 } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
@@ -200,10 +199,7 @@ export default function CommentsPage() {
       <PageBreadcrumb
         title={t("sidebar.comments")}
         subtitle={t("comments.subtitle")}
-        items={[
-          { label: t("common.home"), href: "/dashboard" },
-          { label: t("sidebar.comments") },
-        ]}
+        items={[{ label: t("sidebar.comments") }]}
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
@@ -232,12 +228,6 @@ export default function CommentsPage() {
 
         <ListActionToolbar filterOpen={filterOpen}>
           <Space wrap size={8}>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
             <Button icon={<ExportOutlined />}>{t("comments.exportCSV")}</Button>
           </Space>
         </ListActionToolbar>
@@ -276,6 +266,8 @@ export default function CommentsPage() {
         {/* Data Table */}
         <DataTable<CommentRow>
           noCard
+          tableId="comments"
+          lockedColumnKeys={["actions"]}
           rowKey="id"
           size="middle"
           rowSelection={{

@@ -12,7 +12,6 @@ import {
   LineChartOutlined,
   SendOutlined,
   SettingOutlined,
-  TagsOutlined,
   ToolOutlined,
 } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
@@ -65,11 +64,6 @@ export default function SettingsHubPage() {
         href: "/settings/donation-success",
       },
       {
-        key: "products",
-        Icon: TagsOutlined,
-        labelKey: "settings.cards.products",
-      },
-      {
         key: "shipping",
         Icon: SendOutlined,
         labelKey: "settings.cards.shipping",
@@ -101,10 +95,7 @@ export default function SettingsHubPage() {
       <PageBreadcrumb
         title={t("common.settings")}
         subtitle={t("settings.subtitle")}
-        items={[
-          { label: t("common.home"), href: "/dashboard" },
-          { label: t("settings.breadcrumb.general") },
-        ]}
+        items={[{ label: t("settings.breadcrumb.general") }]}
       />
 
       <div

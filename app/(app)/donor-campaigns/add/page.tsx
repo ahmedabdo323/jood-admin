@@ -91,7 +91,6 @@ export default function DonorCampaignsAddPage() {
         title={t('campaigns.addCampaign')}
         subtitle={t('campaigns.addSubtitle')}
         items={[
-          { label: t('common.dashboard'), href: '/dashboard' },
           { label: t('sidebar.donorCampaigns'), href: '/donor-campaigns' },
           { label: t('campaigns.addCampaign') },
         ]}

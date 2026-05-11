@@ -16,7 +16,7 @@ import {
 } from "@dnd-kit/sortable";
 import { App, Button, Card, Select, Space, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { EditOutlined, MenuOutlined, PlusOutlined } from "@ant-design/icons";
+import { EditOutlined, PlusOutlined } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
 import {
   CircleIconActionButton,
@@ -154,7 +154,6 @@ export default function ProjectsReportsPage() {
         title={t("sidebar.projectsReports")}
         subtitle={t("dashboard.welcome")}
         items={[
-          { label: t("common.dashboard"), href: "/dashboard" },
           { label: t("sidebar.projectsActivities") },
           { label: t("sidebar.projectsReports") },
         ]}
@@ -195,13 +194,6 @@ export default function ProjectsReportsPage() {
             >
               {t("comments.exportCSV")}
             </SecondaryActionButton>
-
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
           </Space>
         </ListActionToolbar>
 
@@ -216,6 +208,8 @@ export default function ProjectsReportsPage() {
           >
             <DataTable<ProjectReportRow>
               noCard
+              tableId="projects-reports"
+              lockedColumnKeys={["options"]}
               rowKey="id"
               size="middle"
               components={{ body: { row: DraggableRow } }}

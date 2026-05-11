@@ -6,7 +6,6 @@ import type { ColumnsType } from "antd/es/table";
 import {
   DeleteOutlined,
   EditOutlined,
-  MenuOutlined,
   PauseOutlined,
   PlusOutlined,
   SearchOutlined,
@@ -116,11 +115,7 @@ export default function NewsPage() {
     <div>
       <PageBreadcrumb
         title={t("sidebar.news")}
-        items={[
-          { label: t("common.home"), href: "/dashboard" },
-          { label: t("sidebar.website") },
-          { label: t("sidebar.news") },
-        ]}
+        items={[{ label: t("sidebar.website") }, { label: t("sidebar.news") }]}
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
@@ -170,12 +165,6 @@ export default function NewsPage() {
         >
           <ListActionToolbar>
             <Space wrap size={8}>
-              <Button
-                type="primary"
-                icon={<MenuOutlined />}
-                size="small"
-                style={{ minWidth: 36 }}
-              />
               <Select
                 value={String(pageSize)}
                 style={{ width: 74 }}
@@ -236,6 +225,8 @@ export default function NewsPage() {
 
         <DataTable<NewsRow>
           noCard
+          tableId="news"
+          lockedColumnKeys={["actions"]}
           rowKey="id"
           size="middle"
           columns={columns}

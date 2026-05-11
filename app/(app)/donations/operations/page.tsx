@@ -215,7 +215,6 @@ export default function DonationOperationsPage() {
         title={t("sidebar.donationsOperations")}
         subtitle={t("donations.ops.subtitle")}
         items={[
-          { label: t("common.dashboard"), href: "/dashboard" },
           { label: t("sidebar.donations") },
           { label: t("sidebar.donationsOperations") },
         ]}
@@ -334,6 +333,8 @@ export default function DonationOperationsPage() {
 
         <DataTable<DonationRow>
           noCard
+          tableId="donations-operations"
+          lockedColumnKeys={["actions", "receipt", "updateStatus"]}
           rowKey="id"
           size="middle"
           columns={columns}

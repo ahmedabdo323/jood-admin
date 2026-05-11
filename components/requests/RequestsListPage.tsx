@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react";
 import { Button, Card, Select, Space, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { MenuOutlined } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
 import {
   DataTable,
@@ -24,6 +23,8 @@ interface RequestsListPageProps<T> {
   listKeyPrefix?: string;
   exportLabelKey?: string;
   menuButtonStyle?: React.CSSProperties;
+  tableId?: string;
+  lockedColumnKeys?: string[];
 }
 
 export function RequestsListPage<T extends Record<string, any>>({
@@ -38,6 +39,8 @@ export function RequestsListPage<T extends Record<string, any>>({
   listKeyPrefix = "requests.list",
   exportLabelKey,
   menuButtonStyle,
+  tableId,
+  lockedColumnKeys,
 }: RequestsListPageProps<T>) {
   const { t } = useLocale();
   const [page, setPage] = useState(1);
@@ -71,12 +74,6 @@ export function RequestsListPage<T extends Record<string, any>>({
 
         <ListActionToolbar>
           <Space wrap size={8}>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36, ...menuButtonStyle }}
-            />
             {showCsv && (
               <SecondaryActionButton>
                 {t(`${listKeyPrefix}.csv`)}
@@ -106,6 +103,8 @@ export function RequestsListPage<T extends Record<string, any>>({
 
         <DataTable<T>
           noCard
+          tableId={tableId}
+          lockedColumnKeys={lockedColumnKeys}
           rowKey={rowKey}
           size="middle"
           columns={columns}

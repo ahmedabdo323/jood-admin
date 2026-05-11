@@ -51,13 +51,8 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/projects-activities/add",
     "/projects-activities/reports",
     "/gifts/current",
-    "/gifts/archived",
     "/gifts/add",
     "/gifts",
-    "/products/current",
-    "/products/add",
-    "/products/shipping-requests",
-    "/products",
     "/donor-campaigns",
     "/donor-campaigns/add",
     "/donations/operations",
@@ -157,31 +152,8 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
           label: t("sidebar.giftsCurrent"),
         },
         {
-          key: "/gifts/archived",
-          label: t("sidebar.giftsArchived"),
-        },
-        {
           key: "/gifts/add",
           label: t("sidebar.giftsAdd"),
-        },
-      ],
-    },
-    {
-      key: "products-menu",
-      icon: <ShoppingCartOutlined />,
-      label: t("sidebar.products"),
-      children: [
-        {
-          key: "/products/current",
-          label: t("sidebar.productsCurrent"),
-        },
-        {
-          key: "/products/add",
-          label: t("sidebar.productsAdd"),
-        },
-        {
-          key: "/products/shipping-requests",
-          label: t("sidebar.productsShippingRequests"),
         },
       ],
     },
@@ -483,7 +455,6 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             "association-menu",
             "projects-menu",
             "gifts-menu",
-            "products-menu",
             "campaigns-menu",
             "donations-menu",
             "transfers-menu",

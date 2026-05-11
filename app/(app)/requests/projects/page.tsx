@@ -78,6 +78,8 @@ export default function RequestsProjectsPage() {
       rows={PROJECT_REQUESTS_MOCK_ROWS}
       rowKey="id"
       scrollX={1180}
+      tableId="requests-projects"
+      lockedColumnKeys={["actions"]}
     />
   );
 }

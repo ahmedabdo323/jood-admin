@@ -262,6 +262,7 @@ export function StoreServicePointsPanel() {
 
           <DataTable<StorePointsRequestRow>
             noCard
+            tableId="correspondence-store-service-points"
             rowKey="id"
             size="middle"
             columns={columns}

@@ -40,6 +40,7 @@ export default function SupportSystemUpdatesPage() {
       rows={SUPPORT_UPDATES_MOCK_ROWS}
       rowKey="id"
       scrollX={900}
+      tableId="support-system-updates"
       listKeyPrefix="support.list"
       exportLabelKey="support.systemUpdates.excel"
       menuButtonStyle={{ background: "#13b8bc" }}

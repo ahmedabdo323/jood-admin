@@ -14,7 +14,6 @@ export default function WebsiteHomeElementsPage() {
       <PageBreadcrumb
         title={t("sidebar.homeElements")}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           { label: t("sidebar.website") },
           { label: t("sidebar.homeElements") },
         ]}

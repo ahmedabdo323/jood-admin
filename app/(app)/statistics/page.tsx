@@ -155,7 +155,6 @@ export default function StatisticsPage() {
         title={t('sidebar.statistics')}
         subtitle={t('statistics.subtitle')}
         items={[
-          { label: t('common.home'), href: '/dashboard' },
           { label: t('sidebar.statistics') },
         ]}
       />

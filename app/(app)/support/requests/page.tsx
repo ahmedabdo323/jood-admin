@@ -109,6 +109,7 @@ export default function SupportRequestsPage() {
       rows={SUPPORT_REQUESTS_MOCK_ROWS}
       rowKey="id"
       scrollX={1120}
+      tableId="support-requests"
       listKeyPrefix="support.list"
       headerActions={
         <Space wrap size={8}>

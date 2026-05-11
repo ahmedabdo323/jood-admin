@@ -18,7 +18,6 @@ export default function EditAssociationProfilePage() {
         title={t("sidebar.editAssociationData")}
         subtitle={t("dashboard.welcome")}
         items={[
-          { label: t("common.dashboard"), href: "/dashboard" },
           { label: t("sidebar.myAssociation") },
           { label: t("sidebar.editAssociationData") },
         ]}

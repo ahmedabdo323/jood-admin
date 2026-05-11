@@ -79,6 +79,8 @@ export default function RequestsVolunteerFormsPage() {
       rowKey="id"
       showCsv
       scrollX={1320}
+      tableId="requests-volunteer-forms"
+      lockedColumnKeys={["actions"]}
     />
   );
 }

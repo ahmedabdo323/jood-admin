@@ -79,7 +79,6 @@ export default function WebsitePopupsPage() {
       <PageBreadcrumb
         title={t("sidebar.popupWindows")}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           { label: t("sidebar.website") },
           { label: t("sidebar.popupWindows") },
         ]}

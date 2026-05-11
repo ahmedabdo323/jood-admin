@@ -7,7 +7,6 @@ import {
   CloseCircleOutlined,
   EditOutlined,
   EyeOutlined,
-  MenuOutlined,
   PlusOutlined,
   SearchOutlined,
 } from "@ant-design/icons";
@@ -119,7 +118,6 @@ export default function AffiliateCoordinatorsPage() {
         title={t("sidebar.adLinksCoordinators")}
         subtitle={t("affiliate.coordinators.subtitle")}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           { label: t("sidebar.adLinks") },
           { label: t("sidebar.adLinksCoordinators") },
         ]}
@@ -133,12 +131,6 @@ export default function AffiliateCoordinatorsPage() {
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
         <ListActionToolbar justifyContent="space-between">
           <Space wrap size={8}>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
             <SecondaryActionButton>
               {t("comments.exportCSV")}
             </SecondaryActionButton>
@@ -177,6 +169,8 @@ export default function AffiliateCoordinatorsPage() {
 
         <DataTable<CoordinatorRow>
           noCard
+          tableId="affiliate-coordinators"
+          lockedColumnKeys={["actions"]}
           rowKey="id"
           size="middle"
           columns={columns}

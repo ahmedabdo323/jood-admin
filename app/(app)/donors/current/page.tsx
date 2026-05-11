@@ -70,10 +70,7 @@ export default function CurrentDonorsPage() {
       <PageBreadcrumb
         title={t("sidebar.currentDonors")}
         subtitle={t("donors.current.subtitle")}
-        items={[
-          { label: t("common.home"), href: "/dashboard" },
-          { label: t("sidebar.currentDonors") },
-        ]}
+        items={[{ label: t("sidebar.currentDonors") }]}
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
@@ -154,6 +151,7 @@ export default function CurrentDonorsPage() {
         {/* Data Table */}
         <DataTable<CurrentDonorRow>
           noCard
+          tableId="donors-current"
           rowKey="id"
           size="middle"
           columns={columns}

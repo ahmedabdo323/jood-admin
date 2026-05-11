@@ -159,7 +159,6 @@ export default function AffiliateCurrentLinksPage() {
         title={t("sidebar.adLinks")}
         subtitle={t("sidebar.adLinksCurrent")}
         items={[
-          { label: t("common.home"), href: "/dashboard" },
           { label: t("sidebar.adLinks") },
           { label: t("sidebar.adLinksCurrent") },
         ]}
@@ -269,6 +268,8 @@ export default function AffiliateCurrentLinksPage() {
 
         <DataTable<CurrentLinkRow>
           noCard
+          tableId="affiliate-current-links"
+          lockedColumnKeys={["options"]}
           rowKey="id"
           size="middle"
           rowSelection={{
