@@ -1,6 +1,19 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
+import {
+  DndContext,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
+import {
+  SortableContext,
+  arrayMove,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -21,7 +34,6 @@ import {
   DownOutlined,
   FilterOutlined,
   FileExcelOutlined,
-  SortAscendingOutlined,
   PlusOutlined,
   MenuOutlined,
   ExportOutlined,
@@ -33,7 +45,12 @@ import {
   FolderOutlined,
 } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
-import { DataTable, ListActionToolbar } from "@/components/table";
+import {
+  DataTable,
+  DragHandle,
+  DraggableRow,
+  ListActionToolbar,
+} from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
 import {
   buildCurrentGifts,
@@ -86,7 +103,7 @@ export default function GiftsCurrentPage() {
   const [pageSize, setPageSize] = useState(10);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
-  const allRows = useMemo(() => buildCurrentGifts(), []);
+  const [allRows, setAllRows] = useState<GiftRow[]>(() => buildCurrentGifts());
 
   const pagedData = useMemo(() => {
     const start = (page - 1) * pageSize;
@@ -94,6 +111,28 @@ export default function GiftsCurrentPage() {
   }, [allRows, page, pageSize]);
 
   const total = allRows.length;
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 1 } }),
+  );
+
+  const sortableIds = useMemo(() => pagedData.map((r) => r.id), [pagedData]);
+
+  const onDragEnd = useCallback(
+    ({ active, over }: DragEndEvent) => {
+      if (!over || active.id === over.id) return;
+      const offset = (page - 1) * pageSize;
+      const activeId = String(active.id);
+      const overId = String(over.id);
+      const oldLocal = pagedData.findIndex((r) => r.id === activeId);
+      const newLocal = pagedData.findIndex((r) => r.id === overId);
+      if (oldLocal < 0 || newLocal < 0) return;
+      const oldIdx = offset + oldLocal;
+      const newIdx = offset + newLocal;
+      setAllRows((rows) => arrayMove(rows, oldIdx, newIdx));
+    },
+    [page, pageSize, pagedData],
+  );
 
   const actionMenuItems: { key: string; label: string; danger?: boolean }[] = [
     { key: "hide", label: t("gifts.current.actionsMenu.hideFromStore") },
@@ -108,6 +147,12 @@ export default function GiftsCurrentPage() {
   ];
 
   const columns: ColumnsType<GiftRow> = [
+    {
+      key: "drag",
+      width: 48,
+      align: "center",
+      render: () => <DragHandle />,
+    },
     {
       title: t("gifts.current.table.image"),
       dataIndex: "thumbColor",
@@ -139,6 +184,7 @@ export default function GiftsCurrentPage() {
     {
       title: t("gifts.current.table.name"),
       dataIndex: "name",
+      width: 100,
       render: (name: string, row: GiftRow) => (
         <Link
           href={`/gifts/current/${encodeURIComponent(row.id)}`}
@@ -322,7 +368,6 @@ export default function GiftsCurrentPage() {
         title={t("sidebar.giftsCurrent")}
         subtitle={t("dashboard.welcome")}
         items={[
-          { label: t("common.dashboard"), href: "/dashboard" },
           { label: t("sidebar.gifts") },
           { label: t("sidebar.giftsCurrent") },
         ]}
@@ -343,15 +388,15 @@ export default function GiftsCurrentPage() {
             {t("sidebar.giftsCurrent")}
           </Typography.Title>
           <Space wrap size={8}>
-            <Dropdown
-              dropdownRender={() => actionsDropdown}
-              trigger={["click"]}
-              placement="bottomLeft"
-            >
-              <Button style={{ minWidth: 110 }}>
-                {t("gifts.current.actions")} <DownOutlined />
+            <Link href="/gifts/add" style={{ display: "inline-flex" }}>
+              <Button type="primary" icon={<PlusOutlined />}>
+                {t("gifts.current.addGift")}
               </Button>
-            </Dropdown>
+            </Link>
+
+            <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
+              {t("gifts.current.importExcel")}
+            </Button>
             <Button
               icon={<FilterOutlined />}
               style={
@@ -363,31 +408,30 @@ export default function GiftsCurrentPage() {
             >
               {t("gifts.current.filterResults")}
             </Button>
-            <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
-              {t("gifts.current.importExcel")}
-            </Button>
-            <Button icon={<SortAscendingOutlined />} style={secondaryBtnStyle}>
-              {t("gifts.current.sortGifts")}
-            </Button>
-            <Link href="/gifts/add" style={{ display: "inline-flex" }}>
-              <Button type="primary" icon={<PlusOutlined />}>
-                {t("gifts.current.addGift")}
+
+            <Dropdown
+              dropdownRender={() => actionsDropdown}
+              trigger={["click"]}
+              placement="bottomLeft"
+            >
+              <Button style={{ minWidth: 110 }}>
+                {t("gifts.current.actions")} <DownOutlined />
               </Button>
-            </Link>
+            </Dropdown>
           </Space>
         </div>
 
-        <ListActionToolbar filterOpen={filterOpen}>
+        <ListActionToolbar filterOpen={filterOpen} justifyContent="flex-end">
           <Space wrap size={8}>
+            <Button icon={<ExportOutlined />}>
+              {t("gifts.current.exportExcel")}
+            </Button>
             <Button
               type="primary"
               icon={<MenuOutlined />}
               size="small"
               style={{ minWidth: 36 }}
             />
-            <Button icon={<ExportOutlined />}>
-              {t("gifts.current.exportExcel")}
-            </Button>
           </Space>
         </ListActionToolbar>
 
@@ -482,44 +526,62 @@ export default function GiftsCurrentPage() {
           </Card>
         )}
 
-        <DataTable<GiftRow>
-          noCard
-          rowKey="id"
-          size="middle"
-          rowSelection={{
-            selectedRowKeys,
-            onChange: setSelectedRowKeys,
-          }}
-          columns={columns}
-          dataSource={pagedData}
-          scroll={{ x: 1400 }}
-          pagination={{
-            current: page,
-            pageSize,
-            total,
-            showSizeChanger: true,
-            pageSizeOptions: [10, 25, 50],
-            onChange: (p, ps) => {
-              setPage(p);
-              setPageSize(ps);
-            },
-          }}
-          paginationShowTotal={(tot, range) =>
-            t("gifts.current.paginationTotal", {
-              from: range[0],
-              to: range[1],
-              total: tot,
-            })
-          }
-          onRow={(record) => ({
-            onClick: (e) => {
-              const el = e.target as HTMLElement;
-              if (el.closest("a, button, .ant-checkbox-wrapper, label")) return;
-              router.push(`/gifts/current/${encodeURIComponent(record.id)}`);
-            },
-            style: { cursor: "pointer" },
-          })}
-        />
+        <DndContext
+          sensors={sensors}
+          modifiers={[restrictToVerticalAxis]}
+          onDragEnd={onDragEnd}
+        >
+          <SortableContext
+            items={sortableIds}
+            strategy={verticalListSortingStrategy}
+          >
+            <DataTable<GiftRow>
+              noCard
+              rowKey="id"
+              size="middle"
+              components={{ body: { row: DraggableRow } }}
+              rowSelection={{
+                selectedRowKeys,
+                onChange: setSelectedRowKeys,
+              }}
+              columns={columns}
+              dataSource={pagedData}
+              scroll={{ x: 1448 }}
+              pagination={{
+                current: page,
+                pageSize,
+                total,
+                showSizeChanger: true,
+                pageSizeOptions: [10, 25, 50],
+                onChange: (p, ps) => {
+                  setPage(p);
+                  setPageSize(ps);
+                },
+              }}
+              paginationShowTotal={(tot, range) =>
+                t("gifts.current.paginationTotal", {
+                  from: range[0],
+                  to: range[1],
+                  total: tot,
+                })
+              }
+              onRow={(record) => ({
+                onClick: (e) => {
+                  const el = e.target as HTMLElement;
+                  if (
+                    el.closest(
+                      "a, button, .ant-checkbox-wrapper, label, [data-drag-handle]",
+                    )
+                  ) {
+                    return;
+                  }
+                  router.push(`/gifts/current/${encodeURIComponent(record.id)}`);
+                },
+                style: { cursor: "pointer" },
+              })}
+            />
+          </SortableContext>
+        </DndContext>
       </Card>
     </div>
   );

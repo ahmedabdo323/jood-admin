@@ -385,7 +385,6 @@ export default function ProjectsArchivedPage() {
         title={t("sidebar.projectsArchived")}
         subtitle={t("dashboard.welcome")}
         items={[
-          { label: t("common.dashboard"), href: "/dashboard" },
           { label: t("sidebar.projectsActivities") },
           { label: t("sidebar.projectsArchived") },
         ]}

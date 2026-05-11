@@ -21,24 +21,20 @@ export default function AssociationProfilePage() {
           { label: t("sidebar.myAssociation") },
           { label: t("sidebar.associationData") },
         ]}
+        extra={
+          <Space wrap>
+            <Button
+              type="primary"
+              icon={<EditOutlined />}
+              onClick={() => router.push("/association/profile/edit")}
+            >
+              {t("sidebar.editAssociationData")}
+            </Button>
+          </Space>
+        }
       />
 
       <Card style={{ borderRadius: 12 }}>
-        <Space
-          style={{
-            width: "100%",
-            justifyContent: "flex-end",
-            marginBottom: 16,
-          }}
-        >
-          <Button
-            type="primary"
-            icon={<EditOutlined />}
-            onClick={() => router.push("/association/profile/edit")}
-          >
-            تعديل بيانات الجمعية
-          </Button>
-        </Space>
         <AssociationProfileTabs mode="view" />
       </Card>
     </div>

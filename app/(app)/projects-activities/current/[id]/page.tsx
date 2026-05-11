@@ -52,7 +52,6 @@ export default function ProjectDetailPage() {
           title={t('projects.current.detailNotFound')}
           subtitle={t('dashboard.welcome')}
           items={[
-            { label: t('common.dashboard'), href: '/dashboard' },
             { label: t('sidebar.projectsActivities') },
             { label: t('sidebar.projectsCurrent'), href: '/projects-activities/current' },
             { label: id || '—' },
@@ -77,7 +76,6 @@ export default function ProjectDetailPage() {
         title={project.name}
         subtitle={t('projects.current.detailSubtitle')}
         items={[
-          { label: t('common.dashboard'), href: '/dashboard' },
           { label: t('sidebar.projectsActivities') },
           { label: t('sidebar.projectsCurrent'), href: '/projects-activities/current' },
           { label: project.name },
