@@ -1,7 +1,17 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Button, Card, Col, DatePicker, Input, Row, Select, Space } from "antd";
+import {
+  Button,
+  Card,
+  Col,
+  DatePicker,
+  Input,
+  Row,
+  Select,
+  Space,
+  Typography,
+} from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
   CalendarOutlined,
@@ -167,21 +177,36 @@ export default function AffiliateArchivedLinksPage() {
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
-        <Space wrap size={12} style={{ marginBottom: 16 }}>
-          <SecondaryActionButton icon={<FolderOutlined />}>
-            {t("affiliate.archivedLinks.reactivateSelected")}
-          </SecondaryActionButton>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 12,
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: 12,
+          }}
+        >
+          <Typography.Title level={4} style={{ margin: 0 }}>
+            {t("sidebar.adLinksArchived")}
+          </Typography.Title>
+          <Space wrap size={12} style={{ marginBottom: 16 }}>
           <Button
-            icon={<CloseCircleOutlined />}
-            style={{
-              borderColor: "#fecaca",
-              color: "#b91c1c",
-              background: "#fef2f2",
-            }}
-          >
-            {t("affiliate.archivedLinks.deletePermanentSelected")}
-          </Button>
-        </Space>
+              icon={<CloseCircleOutlined />}
+              style={{
+                borderColor: "#fecaca",
+                color: "#b91c1c",
+                background: "#fef2f2",
+              }}
+            >
+              {t("affiliate.archivedLinks.deletePermanentSelected")}
+            </Button>
+            <SecondaryActionButton icon={<FolderOutlined />}>
+              {t("affiliate.archivedLinks.reactivateSelected")}
+            </SecondaryActionButton>
+          
+          </Space>
+        </div>
 
         <Row gutter={[12, 12]} style={{ marginBottom: 16 }}>
           <Col xs={24} sm={12} md={6} lg={5}>

@@ -66,6 +66,9 @@ export default function SettingsServiceIntegrationPage() {
       />
 
       <Row gutter={[24, 24]}>
+      <Col xs={24} lg={8} xl={7}>
+          <SettingsStoreAside />
+        </Col>
         <Col xs={24} lg={16} xl={17}>
           <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 24 } }}>
             <SettingsSectionNav active="integration" />
@@ -121,7 +124,7 @@ export default function SettingsServiceIntegrationPage() {
                     <Input style={{ minWidth: 200, flex: 1 }} />
                   </Form.Item>
                   <SecondaryActionButton
-                    type="button"
+                    htmlType="button"
                     icon={<CodeOutlined />}
                     onClick={onUtility}
                   >
@@ -136,7 +139,7 @@ export default function SettingsServiceIntegrationPage() {
                 )}
               >
                 <SecondaryActionButton
-                  type="button"
+                  htmlType="button"
                   icon={<LinkOutlined />}
                   onClick={onUtility}
                 >
@@ -199,14 +202,14 @@ export default function SettingsServiceIntegrationPage() {
                     <Input style={{ minWidth: 200, flex: 1 }} />
                   </Form.Item>
                   <SecondaryActionButton
-                    type="button"
+                    htmlType="button"
                     icon={<CodeOutlined />}
                     onClick={onUtility}
                   >
                     {t("settings.serviceIntegration.extract")}
                   </SecondaryActionButton>
                   <Button
-                    type="button"
+                    htmlType="button"
                     icon={<DeleteOutlined />}
                     style={{
                       borderColor: "#b2ebf2",
@@ -226,7 +229,7 @@ export default function SettingsServiceIntegrationPage() {
                 )}
               >
                 <SecondaryActionButton
-                  type="button"
+                  htmlType="button"
                   icon={<LinkOutlined />}
                   onClick={onUtility}
                 >
@@ -247,7 +250,7 @@ export default function SettingsServiceIntegrationPage() {
                 )}
               >
                 <SecondaryActionButton
-                  type="button"
+                  htmlType="button"
                   icon={<LinkOutlined />}
                   onClick={onUtility}
                 >
@@ -287,9 +290,7 @@ export default function SettingsServiceIntegrationPage() {
           </Card>
         </Col>
 
-        <Col xs={24} lg={8} xl={7}>
-          <SettingsStoreAside />
-        </Col>
+      
       </Row>
     </div>
   );

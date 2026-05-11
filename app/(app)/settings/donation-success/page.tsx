@@ -73,6 +73,9 @@ export default function SettingsDonationSuccessPage() {
       />
 
       <Row gutter={[24, 24]}>
+      <Col xs={24} lg={8} xl={7}>
+          <SettingsStoreAside />
+        </Col>
         <Col xs={24} lg={16} xl={17}>
           <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 24 } }}>
             <SettingsSectionNav active="donationSuccess" />
@@ -129,9 +132,7 @@ export default function SettingsDonationSuccessPage() {
           </Card>
         </Col>
 
-        <Col xs={24} lg={8} xl={7}>
-          <SettingsStoreAside />
-        </Col>
+     
       </Row>
     </div>
   );

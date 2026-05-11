@@ -70,6 +70,64 @@ function sectionTitleStyle(): React.CSSProperties {
   };
 }
 
+const binaryRadioOptionStyle: React.CSSProperties = {
+  marginInline: 0,
+  minWidth: "5rem",
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "start",
+};
+
+function BinarySettingRow({
+  name,
+  label,
+}: {
+  name: string;
+  label: React.ReactNode;
+}) {
+  const { t } = useLocale();
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        columnGap: 16,
+        rowGap: 8,
+        marginBottom: 14,
+        flexWrap: "wrap",
+      }}
+    >
+      <Typography.Text
+        style={{
+          flex: "1 1 200px",
+          minWidth: 0,
+          textAlign: "start",
+        }}
+      >
+        {label}
+      </Typography.Text>
+      <Form.Item name={name} noStyle>
+        <Radio.Group
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            columnGap: 20,
+            flexShrink: 0,
+          }}
+        >
+          <Radio value="yes" style={binaryRadioOptionStyle}>
+            {t("common.yes")}
+          </Radio>
+          <Radio value="no" style={binaryRadioOptionStyle}>
+            {t("common.no")}
+          </Radio>
+        </Radio.Group>
+      </Form.Item>
+    </div>
+  );
+}
+
 export default function SettingsGeneralPage() {
   const { t } = useLocale();
   const { message } = App.useApp();
@@ -87,6 +145,9 @@ export default function SettingsGeneralPage() {
       />
 
       <Row gutter={[24, 24]}>
+        <Col xs={24} lg={8} xl={7}>
+          <SettingsStoreAside />
+        </Col>
         <Col xs={24} lg={16} xl={17}>
           <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 24 } }}>
             <SettingsSectionNav active="general" />
@@ -102,27 +163,11 @@ export default function SettingsGeneralPage() {
               </Typography.Title>
 
               {GENERAL_FIELD_KEYS.map((key) => (
-                <div
+                <BinarySettingRow
                   key={key}
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 16,
-                    marginBottom: 14,
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <Typography.Text style={{ flex: "1 1 200px" }}>
-                    {t(`settings.general.fields.${key}`)}
-                  </Typography.Text>
-                  <Form.Item name={key} noStyle>
-                    <Radio.Group>
-                      <Radio value="yes">{t("common.yes")}</Radio>
-                      <Radio value="no">{t("common.no")}</Radio>
-                    </Radio.Group>
-                  </Form.Item>
-                </div>
+                  name={key}
+                  label={t(`settings.general.fields.${key}`)}
+                />
               ))}
 
               <Divider style={{ margin: "28px 0" }} />
@@ -132,27 +177,11 @@ export default function SettingsGeneralPage() {
               </Typography.Title>
 
               {PROJECT_TOGGLE_KEYS.map((key) => (
-                <div
+                <BinarySettingRow
                   key={key}
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 16,
-                    marginBottom: 14,
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <Typography.Text style={{ flex: "1 1 200px" }}>
-                    {t(`settings.general.fields.${key}`)}
-                  </Typography.Text>
-                  <Form.Item name={key} noStyle>
-                    <Radio.Group>
-                      <Radio value="yes">{t("common.yes")}</Radio>
-                      <Radio value="no">{t("common.no")}</Radio>
-                    </Radio.Group>
-                  </Form.Item>
-                </div>
+                  name={key}
+                  label={t(`settings.general.fields.${key}`)}
+                />
               ))}
 
               <div
@@ -292,10 +321,6 @@ export default function SettingsGeneralPage() {
               </div>
             </Form>
           </Card>
-        </Col>
-
-        <Col xs={24} lg={8} xl={7}>
-          <SettingsStoreAside />
         </Col>
       </Row>
     </div>

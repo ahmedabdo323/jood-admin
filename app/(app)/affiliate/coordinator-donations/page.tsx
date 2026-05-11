@@ -13,7 +13,6 @@ import { PageBreadcrumb } from "@/components/layout";
 import {
   DataTable,
   FilterToggleButton,
-  ListActionToolbar,
   SecondaryActionButton,
 } from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
@@ -197,11 +196,16 @@ export default function AffiliateCoordinatorDonationsPage() {
           <Typography.Title level={4} style={{ margin: 0 }}>
             {t("sidebar.adLinksCoordinatorDonations")}
           </Typography.Title>
-          <FilterToggleButton
-            open={filterOpen}
-            label={t("transfers.filterResults")}
-            onToggle={() => setFilterOpen((o) => !o)}
-          />
+          <Space wrap size={8}>
+            <FilterToggleButton
+              open={filterOpen}
+              label={t("transfers.filterResults")}
+              onToggle={() => setFilterOpen((o) => !o)}
+            />
+            <SecondaryActionButton icon={<FileExcelOutlined />}>
+              {t("transfers.exportExcel")}
+            </SecondaryActionButton>
+          </Space>
         </div>
 
         {filterOpen && (
@@ -235,30 +239,6 @@ export default function AffiliateCoordinatorDonationsPage() {
             </Row>
           </Card>
         )}
-
-        <ListActionToolbar>
-          <Space wrap size={8}>
-            <SecondaryActionButton icon={<FileExcelOutlined />}>
-              {t("transfers.exportExcel")}
-            </SecondaryActionButton>
-            <Select
-              value={pageSize}
-              style={{ width: 80 }}
-              options={[
-                { value: 10, label: "10" },
-                { value: 25, label: "25" },
-                { value: 50, label: "50" },
-              ]}
-              onChange={(v) => {
-                setPageSize(v);
-                setPage(1);
-              }}
-            />
-            <Typography.Text type="secondary">
-              {t("transfers.showEntries")}
-            </Typography.Text>
-          </Space>
-        </ListActionToolbar>
 
         <DataTable<CoordinatorDonationRow>
           noCard

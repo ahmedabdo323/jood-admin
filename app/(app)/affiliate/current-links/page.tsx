@@ -1,7 +1,17 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Button, Card, Col, DatePicker, Input, Row, Select, Space } from "antd";
+import {
+  Button,
+  Card,
+  Col,
+  DatePicker,
+  Input,
+  Row,
+  Select,
+  Space,
+  Typography,
+} from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
   CalendarOutlined,
@@ -165,53 +175,66 @@ export default function AffiliateCurrentLinksPage() {
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
-        <Space wrap size={8} style={{ marginBottom: 16 }}>
-          <Button type="primary" icon={<PlusOutlined />}>
-            {t("affiliate.currentLinks.add")}
-          </Button>
-          <Button
-            danger
-            icon={<CloseOutlined />}
-            style={{
-              borderColor: "#dc2626",
-              color: "#dc2626",
-              background: "#fff",
-            }}
-          >
-            {t("affiliate.currentLinks.deleteSelected")}
-          </Button>
-          <Button
-            icon={<FolderOutlined />}
-            style={{
-              borderColor: "#0284c7",
-              color: "#0284c7",
-              background: "#fff",
-            }}
-          >
-            {t("affiliate.currentLinks.archiveSelected")}
-          </Button>
-          <Button
-            icon={<PauseCircleOutlined />}
-            style={{
-              borderColor: "#ea580c",
-              color: "#c2410c",
-              background: "#fff",
-            }}
-          >
-            {t("affiliate.currentLinks.stopSelected")}
-          </Button>
-          <Button
-            icon={<CheckCircleOutlined />}
-            style={{
-              borderColor: "#16a34a",
-              color: "#15803d",
-              background: "#fff",
-            }}
-          >
-            {t("affiliate.currentLinks.activateSelected")}
-          </Button>
-        </Space>
-
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 12,
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: 12,
+          }}
+        >
+          <Typography.Title level={4} style={{ margin: 0 }}>
+            {t("sidebar.adLinksCurrent")}
+          </Typography.Title>
+          <Space wrap size={8} style={{ marginBottom: 16 }}>
+            <Button type="primary" icon={<PlusOutlined />}>
+              {t("affiliate.currentLinks.add")}
+            </Button>
+            <Button
+              danger
+              icon={<CloseOutlined />}
+              style={{
+                borderColor: "#dc2626",
+                color: "#dc2626",
+                background: "#fff",
+              }}
+            >
+              {t("affiliate.currentLinks.deleteSelected")}
+            </Button>
+            <Button
+              icon={<FolderOutlined />}
+              style={{
+                borderColor: "#0284c7",
+                color: "#0284c7",
+                background: "#fff",
+              }}
+            >
+              {t("affiliate.currentLinks.archiveSelected")}
+            </Button>
+            <Button
+              icon={<PauseCircleOutlined />}
+              style={{
+                borderColor: "#ea580c",
+                color: "#c2410c",
+                background: "#fff",
+              }}
+            >
+              {t("affiliate.currentLinks.stopSelected")}
+            </Button>
+            <Button
+              icon={<CheckCircleOutlined />}
+              style={{
+                borderColor: "#16a34a",
+                color: "#15803d",
+                background: "#fff",
+              }}
+            >
+              {t("affiliate.currentLinks.activateSelected")}
+            </Button>
+          </Space>
+        </div>
         <Row gutter={[12, 12]} style={{ marginBottom: 16 }}>
           <Col xs={24} sm={12} md={6} lg={5}>
             <Select

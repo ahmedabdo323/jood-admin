@@ -64,10 +64,10 @@ export default function SettingsSitemapPage() {
             }}
           >
             <Space align="center" size={10}>
-              <Typography.Text style={{ fontSize: 32, color: "#2dcdd0" }}>
+              <Typography.Text style={{ fontSize: 24, color: "#2dcdd0" }}>
                 {row.icon}
               </Typography.Text>
-              <Typography.Text style={{ fontSize: 32, fontWeight: 500 }}>
+              <Typography.Text style={{ fontSize: 24, fontWeight: 500 }}>
                 {t(row.labelKey)}
               </Typography.Text>
             </Space>

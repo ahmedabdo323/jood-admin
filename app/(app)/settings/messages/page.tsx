@@ -108,6 +108,9 @@ export default function SettingsMessagesPage() {
       />
 
       <Row gutter={[24, 24]}>
+      <Col xs={24} lg={8} xl={7}>
+          <SettingsStoreAside />
+        </Col>
         <Col xs={24} lg={16} xl={17}>
           <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
             <SettingsSectionNav active="messages" />
@@ -183,9 +186,6 @@ export default function SettingsMessagesPage() {
           </Card>
         </Col>
 
-        <Col xs={24} lg={8} xl={7}>
-          <SettingsStoreAside />
-        </Col>
       </Row>
     </div>
   );

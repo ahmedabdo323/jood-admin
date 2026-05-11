@@ -46,7 +46,6 @@ export function SettingsSectionNav({ active }: SettingsSectionNavProps) {
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: 8,
         borderBottom: "1px solid #f0f0f0",
         marginBottom: 24,
       }}
