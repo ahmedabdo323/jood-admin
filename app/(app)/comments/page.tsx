@@ -9,13 +9,13 @@ import {
   DeleteOutlined,
   LinkOutlined,
   ExportOutlined,
+  FileExcelOutlined
 } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
 import {
   CircleIconActionButton,
   DataTable,
   FilterToggleButton,
-  ListActionToolbar,
 } from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
 
@@ -36,6 +36,12 @@ export default function CommentsPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+
+  const secondaryBtnStyle: React.CSSProperties = {
+    borderColor: "#b2ebf2",
+    color: "#00838f",
+    background: "#e0f7fa",
+  };
 
   // Sample data matching screenshot
   const allRows: CommentRow[] = useMemo(
@@ -223,14 +229,14 @@ export default function CommentsPage() {
               label={t("comments.filterResults")}
               onToggle={() => setFilterOpen((o) => !o)}
             />
+            <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
+              {t("donors.current.exportExcel")}
+            </Button>
+            <Button icon={<ExportOutlined />}>{t("comments.exportCSV")}</Button>
           </Space>
         </div>
 
-        <ListActionToolbar filterOpen={filterOpen}>
-          <Space wrap size={8}>
-            <Button icon={<ExportOutlined />}>{t("comments.exportCSV")}</Button>
-          </Space>
-        </ListActionToolbar>
+  
 
         {/* Filter Panel */}
         {filterOpen && (

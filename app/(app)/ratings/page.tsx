@@ -197,6 +197,9 @@ export default function RatingsPage() {
             {t("ratings.title")}
           </Typography.Title>
           <Space wrap>
+          <SecondaryActionButton>
+              {t("ratings.exportExcel")}
+            </SecondaryActionButton>
             <Typography.Text>{t("ratings.searchLabel")}</Typography.Text>
             <Input
               allowClear
@@ -210,28 +213,6 @@ export default function RatingsPage() {
             />
           </Space>
         </div>
-
-        <ListActionToolbar>
-          <Space wrap size={8}>
-            <SecondaryActionButton>
-              {t("ratings.exportExcel")}
-            </SecondaryActionButton>
-            <Select
-              value={String(pageSize)}
-              style={{ width: 78 }}
-              onChange={(value) => {
-                setPageSize(Number(value));
-                setPage(1);
-              }}
-              options={[
-                { value: "10", label: "10" },
-                { value: "25", label: "25" },
-                { value: "50", label: "50" },
-              ]}
-            />
-            <Typography.Text>{t("ratings.showEntries")}</Typography.Text>
-          </Space>
-        </ListActionToolbar>
 
         <DataTable<RatingRow>
           noCard

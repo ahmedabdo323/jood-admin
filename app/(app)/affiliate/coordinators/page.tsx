@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Button, Card, Input, Select, Space, Typography } from "antd";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Button, Card, Input, Space, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
   CloseCircleOutlined,
@@ -28,6 +30,7 @@ interface CoordinatorRow {
 
 export default function AffiliateCoordinatorsPage() {
   const { t } = useLocale();
+  const router = useRouter();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState("");
@@ -70,10 +73,12 @@ export default function AffiliateCoordinatorsPage() {
       title: t("affiliate.coordinators.table.name"),
       dataIndex: "name",
       width: 200,
-      render: (name: string) => (
-        <Button type="link" style={{ padding: 0, height: "auto" }}>
-          {name}
-        </Button>
+      render: (name: string, row: CoordinatorRow) => (
+        <Link href={`/affiliate/coordinators/${encodeURIComponent(row.id)}`}>
+          <Button type="link" style={{ padding: 0, height: "auto" }}>
+            {name}
+          </Button>
+        </Link>
       ),
     },
     {
@@ -90,17 +95,27 @@ export default function AffiliateCoordinatorsPage() {
       title: t("affiliate.coordinators.table.options"),
       key: "actions",
       width: 140,
-      render: () => (
+      render: (_: unknown, row: CoordinatorRow) => (
         <Space size={6}>
           <CircleIconActionButton
             icon={<EditOutlined />}
             color="#0284c7"
             title={t("common.edit")}
+            onClick={() =>
+              router.push(
+                `/affiliate/coordinators/${encodeURIComponent(row.id)}/edit`,
+              )
+            }
           />
           <CircleIconActionButton
             icon={<EyeOutlined />}
             color="#7c3aed"
             title={t("gifts.current.view")}
+            onClick={() =>
+              router.push(
+                `/affiliate/coordinators/${encodeURIComponent(row.id)}`,
+              )
+            }
           />
           <CircleIconActionButton
             icon={<CloseCircleOutlined />}
@@ -115,45 +130,31 @@ export default function AffiliateCoordinatorsPage() {
   return (
     <div>
       <PageBreadcrumb
-        title={t("sidebar.adLinksCoordinators")}
+        title={t("affiliate.coordinators.title")}
         subtitle={t("affiliate.coordinators.subtitle")}
         items={[
           { label: t("sidebar.adLinks") },
           { label: t("sidebar.adLinksCoordinators") },
         ]}
-        extra={
-          <Button type="primary" icon={<PlusOutlined />}>
-            + {t("affiliate.coordinators.add")}
-          </Button>
-        }
       />
 
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 16 } }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 12,
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: 12,
+          }}
+        >
+          <Typography.Title level={4} style={{ margin: 0 }}>
+            {t("affiliate.coordinators.title")}
+          </Typography.Title>
+        </div>
+
         <ListActionToolbar justifyContent="space-between">
-          <Space wrap size={8}>
-            <SecondaryActionButton>
-              {t("comments.exportCSV")}
-            </SecondaryActionButton>
-            <SecondaryActionButton>
-              {t("affiliate.coordinators.exportExcel")}
-            </SecondaryActionButton>
-            <Typography.Text>
-              {t("affiliate.coordinators.showEntries")}
-            </Typography.Text>
-            <Select
-              value={String(pageSize)}
-              style={{ width: 78 }}
-              onChange={(value) => {
-                setPageSize(Number(value));
-                setPage(1);
-              }}
-              options={[
-                { value: "10", label: "10" },
-                { value: "25", label: "25" },
-                { value: "50", label: "50" },
-              ]}
-            />
-          </Space>
           <Input
             allowClear
             value={search}
@@ -165,6 +166,21 @@ export default function AffiliateCoordinatorsPage() {
             placeholder={t("comments.search")}
             prefix={<SearchOutlined style={{ color: "#999" }} />}
           />
+          <Space wrap size={8}>
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              onClick={() => router.push("/affiliate/coordinators/new")}
+            >
+              {t("affiliate.coordinators.add")}
+            </Button>
+            <SecondaryActionButton>
+              {t("comments.exportCSV")}
+            </SecondaryActionButton>
+            <SecondaryActionButton>
+              {t("affiliate.coordinators.exportExcel")}
+            </SecondaryActionButton>
+          </Space>
         </ListActionToolbar>
 
         <DataTable<CoordinatorRow>

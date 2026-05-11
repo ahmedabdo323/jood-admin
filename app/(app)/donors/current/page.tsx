@@ -9,7 +9,7 @@ import {
   FileExcelOutlined,
 } from "@ant-design/icons";
 import { PageBreadcrumb } from "@/components/layout";
-import { DataTable, ListActionToolbar } from "@/components/table";
+import { DataTable } from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
 
 const secondaryBtnStyle: React.CSSProperties = {
@@ -100,16 +100,13 @@ export default function CurrentDonorsPage() {
             >
               {t("donors.current.filterResults")}
             </Button>
-          </Space>
-        </div>
-
-        <ListActionToolbar filterOpen={filterOpen}>
-          <Space wrap size={8}>
             <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
               {t("donors.current.exportExcel")}
             </Button>
           </Space>
-        </ListActionToolbar>
+        </div>
+
+
 
         {/* Filter Panel */}
         {filterOpen && (

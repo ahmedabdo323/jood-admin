@@ -8,7 +8,6 @@ import {
   DatePicker,
   Input,
   Row,
-  Select,
   Space,
   Typography,
 } from "antd";
@@ -208,28 +207,11 @@ export default function TransfersListPage() {
           </Card>
         )}
 
-        <ListActionToolbar>
-          <Space wrap size={8}>
+        <ListActionToolbar justifyContent="end">
             <Button icon={<FileExcelOutlined />} style={secondaryBtnStyle}>
               {t("transfers.exportExcel")}
             </Button>
-            <Select
-              defaultValue={10}
-              style={{ width: 80 }}
-              options={[
-                { value: 10, label: "10" },
-                { value: 25, label: "25" },
-                { value: 50, label: "50" },
-              ]}
-              onChange={(v) => {
-                setPageSize(v);
-                setPage(1);
-              }}
-            />
-            <Typography.Text type="secondary">
-              {t("transfers.showEntries")}
-            </Typography.Text>
-          </Space>
+           
         </ListActionToolbar>
 
         <DataTable<TransferRow>
