@@ -18,17 +18,20 @@ export interface VolunteerFormRow {
   email: string;
   phone: string;
   requestDate: string;
+  previousVolunteer: boolean;
+  /** Long text; shown in detail modal. */
+  otherInterests?: string;
 }
 
 export const PROJECT_REQUESTS_MOCK_ROWS: ProjectRequestRow[] = [
   {
     id: "1",
     fullName: "Fathi fayez fathi",
-    phone: "201550395389+",
+    phone: "+201550395389",
     city: "Maadi",
-    projectDomain: "تبرعات نقديه",
+    projectDomain: "تبرعات نقدية",
     projectValue: 10000,
-    projectDuration: "شهرين",
+    projectDuration: "شهر",
     requestDate: "19/02/2026",
   },
   {
@@ -96,12 +99,14 @@ export const PROJECT_REQUESTS_MOCK_ROWS: ProjectRequestRow[] = [
 export const VOLUNTEER_FORMS_MOCK_ROWS: VolunteerFormRow[] = [
   {
     id: "1",
-    fullName: "rrrrrrrrr ttttttttttt",
-    birthDate: "2001/01/09",
-    qualification: "fdrfdfsdf",
+    fullName: "ffffffffff ttttttttttt",
+    birthDate: "09/01/2001",
+    qualification: "fdfdfsdf",
     organization: "tererererer",
-    email: "farer@fdsfsdfsdfs.com",
-    phone: "5555555555",
+    email: "farer@fdsfsdfdsf.com",
+    phone: "555555555",
     requestDate: "2026/02/11",
+    previousVolunteer: true,
+    otherInterests: "11111111111111111",
   },
 ];

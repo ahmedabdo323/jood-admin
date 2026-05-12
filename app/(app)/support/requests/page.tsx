@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button, Space, Tag } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { FilterOutlined, PlusOutlined } from "@ant-design/icons";
@@ -9,8 +11,18 @@ import { RequestsListPage } from "@/components/requests";
 import {
   SUPPORT_REQUESTS_MOCK_ROWS,
   type SupportRequestRow,
+  type SupportRequestTypeKey,
 } from "@/lib/support-mock";
 import { useLocale } from "@/providers/locale-provider";
+
+function requestTypeLocaleKey(type: SupportRequestTypeKey): string {
+  const map: Record<SupportRequestTypeKey, string> = {
+    "technical-support": "support.requests.type.technicalSupport",
+    "billing-inquiry": "support.requests.type.billingInquiry",
+    "feature-suggestion": "support.requests.type.featureSuggestion",
+  };
+  return map[type];
+}
 
 function DateTimeCell({ date, time }: { date: string; time: string }) {
   return (
@@ -23,6 +35,7 @@ function DateTimeCell({ date, time }: { date: string; time: string }) {
 
 export default function SupportRequestsPage() {
   const { t } = useLocale();
+  const router = useRouter();
 
   const columns: ColumnsType<SupportRequestRow> = [
     {
@@ -36,13 +49,21 @@ export default function SupportRequestsPage() {
       dataIndex: "requestTitle",
       width: 220,
       sorter: (a, b) => a.requestTitle.localeCompare(b.requestTitle),
+      render: (text: string, record) => (
+        <Link
+          href={`/support/requests/${record.id}/edit`}
+          style={{ color: "#2c6ea3" }}
+        >
+          {text}
+        </Link>
+      ),
     },
     {
       title: t("support.requests.table.requestType"),
       dataIndex: "requestType",
       width: 140,
       sorter: (a, b) => a.requestType.localeCompare(b.requestType),
-      render: () => (
+      render: (_, record) => (
         <Tag
           style={{
             margin: 0,
@@ -52,7 +73,7 @@ export default function SupportRequestsPage() {
             background: "#fee2e2",
           }}
         >
-          {t("support.requests.type.technicalSupport")}
+          {t(requestTypeLocaleKey(record.requestType))}
         </Tag>
       ),
     },
@@ -120,6 +141,7 @@ export default function SupportRequestsPage() {
             type="primary"
             icon={<PlusOutlined />}
             style={{ background: "#13b8bc" }}
+            onClick={() => router.push("/support/requests/add")}
           >
             {t("support.list.addRequest")}
           </Button>

@@ -2,10 +2,17 @@ export type ComplaintMessageType = "complaint" | "suggestion";
 
 export interface ComplaintRow {
   id: string;
+  /** Shown in list table (may match mobile in legacy data). */
   messageNumber: string;
+  /** Ticket / reference shown in detail modal; may be empty. */
+  ticketNumber?: string;
   mobile: string;
   messageType: ComplaintMessageType;
   title: string;
+  /** Body text; falls back to title in UI if omitted. */
+  content?: string;
+  /** Optional attachment preview URL. */
+  imageUrl?: string | null;
   sendDate: string;
   status: "new";
 }
@@ -14,9 +21,12 @@ export const COMPLAINTS_MOCK_ROWS: ComplaintRow[] = [
   {
     id: "1",
     messageNumber: "+966501235555",
+    ticketNumber: "",
     mobile: "+966501235555",
     messageType: "complaint",
     title: "test image",
+    content: "test image",
+    imageUrl: "https://placehold.co/280x420/f0f0f0/555?text=Attachment",
     sendDate: "PM 03:30 05/05/2026",
     status: "new",
   },

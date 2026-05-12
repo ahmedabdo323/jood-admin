@@ -1,14 +1,10 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Button, Card, Select, Space, Typography } from "antd";
+import { Card, Space, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { PageBreadcrumb } from "@/components/layout";
-import {
-  DataTable,
-  ListActionToolbar,
-  SecondaryActionButton,
-} from "@/components/table";
+import { DataTable, SecondaryActionButton } from "@/components/table";
 import { useLocale } from "@/providers/locale-provider";
 
 interface RequestsListPageProps<T> {
@@ -25,6 +21,8 @@ interface RequestsListPageProps<T> {
   menuButtonStyle?: React.CSSProperties;
   tableId?: string;
   lockedColumnKeys?: string[];
+  /** Rendered after the card (e.g. detail modals). */
+  extra?: React.ReactNode;
 }
 
 export function RequestsListPage<T extends Record<string, any>>({
@@ -41,6 +39,7 @@ export function RequestsListPage<T extends Record<string, any>>({
   menuButtonStyle,
   tableId,
   lockedColumnKeys,
+  extra,
 }: RequestsListPageProps<T>) {
   const { t } = useLocale();
   const [page, setPage] = useState(1);
@@ -69,37 +68,13 @@ export function RequestsListPage<T extends Record<string, any>>({
           <Typography.Title level={4} style={{ margin: 0 }}>
             {title}
           </Typography.Title>
-          {headerActions}
-        </div>
-
-        <ListActionToolbar>
           <Space wrap size={8}>
-            {showCsv && (
-              <SecondaryActionButton>
-                {t(`${listKeyPrefix}.csv`)}
-              </SecondaryActionButton>
-            )}
             <SecondaryActionButton>
               {t(exportLabelKey ?? `${listKeyPrefix}.exportExcel`)}
             </SecondaryActionButton>
-            <Select
-              value={String(pageSize)}
-              style={{ width: 78 }}
-              onChange={(value) => {
-                setPageSize(Number(value));
-                setPage(1);
-              }}
-              options={[
-                { value: "10", label: "10" },
-                { value: "25", label: "25" },
-                { value: "50", label: "50" },
-              ]}
-            />
-            <Typography.Text>
-              {t(`${listKeyPrefix}.showEntries`)}
-            </Typography.Text>
+            {headerActions}
           </Space>
-        </ListActionToolbar>
+        </div>
 
         <DataTable<T>
           noCard
@@ -129,6 +104,7 @@ export function RequestsListPage<T extends Record<string, any>>({
           }
         />
       </Card>
+      {extra}
     </div>
   );
 }

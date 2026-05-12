@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Button, Typography } from "antd";
+import Link from "next/link";
+import { Button } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { FilterOutlined } from "@ant-design/icons";
 import { SecondaryActionButton } from "@/components/table";
@@ -20,8 +21,13 @@ export default function SupportSystemUpdatesPage() {
       title: t("support.systemUpdates.table.alert"),
       dataIndex: "alert",
       sorter: (a, b) => a.alert.localeCompare(b.alert),
-      render: (text: string) => (
-        <Typography.Link style={{ color: "#2c6ea3" }}>{text}</Typography.Link>
+      render: (_: unknown, record) => (
+        <Link
+          href={`/support/system-updates/${record.id}`}
+          style={{ color: "#2c6ea3" }}
+        >
+          {record.alert}
+        </Link>
       ),
     },
     {
@@ -41,8 +47,6 @@ export default function SupportSystemUpdatesPage() {
       rowKey="id"
       scrollX={900}
       tableId="support-system-updates"
-      listKeyPrefix="support.list"
-      exportLabelKey="support.systemUpdates.excel"
       menuButtonStyle={{ background: "#13b8bc" }}
       headerActions={
         <Button
