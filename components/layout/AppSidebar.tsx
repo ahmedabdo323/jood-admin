@@ -82,7 +82,6 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
     "/news/categories",
     "/website/pages",
     "/website/home-elements",
-    "/website/main-statistics",
     "/website/popups",
     "/correspondence/bulk-message",
     "/correspondence/custom-message",
@@ -327,10 +326,6 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
         {
           key: "/website/home-elements",
           label: t("sidebar.homeElements"),
-        },
-        {
-          key: "/website/main-statistics",
-          label: t("sidebar.mainStatistics"),
         },
         {
           key: "/website/popups",

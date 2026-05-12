@@ -5,6 +5,10 @@ export interface WebsitePageRow {
   active: boolean;
 }
 
+export function findWebsitePageById(id: string): WebsitePageRow | undefined {
+  return buildWebsitePagesRows().find((r) => r.id === id);
+}
+
 export function buildWebsitePagesRows(): WebsitePageRow[] {
   return [
     { id: "1", title: "حالات التبرع", order: 0, active: true },

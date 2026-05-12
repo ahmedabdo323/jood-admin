@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { App, Button, Card, Input, Select, Space, Tag, Typography } from "antd";
+import { useRouter } from "next/navigation";
+import { Button, Card, Input, Select, Space, Tag, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
   DeleteOutlined,
@@ -22,7 +23,7 @@ import { useLocale } from "@/providers/locale-provider";
 
 export default function NewsPage() {
   const { t } = useLocale();
-  const { message } = App.useApp();
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -89,7 +90,7 @@ export default function NewsPage() {
       title: t("news.table.options"),
       key: "actions",
       width: 150,
-      render: () => (
+      render: (_value, row) => (
         <Space size={8}>
           <CircleIconActionButton
             icon={<DeleteOutlined />}
@@ -105,6 +106,9 @@ export default function NewsPage() {
             icon={<EditOutlined />}
             color="#13b8bc"
             title={t("common.edit")}
+            onClick={() =>
+              router.push(`/news/${encodeURIComponent(row.id)}/edit`)
+            }
           />
         </Space>
       ),
@@ -141,7 +145,7 @@ export default function NewsPage() {
                 borderColor: "#13b8bc",
                 minWidth: 110,
               }}
-              onClick={() => message.info(t("settings.comingSoon"))}
+              onClick={() => router.push("/news/add")}
             >
               {t("news.add")}
             </Button>
@@ -153,49 +157,19 @@ export default function NewsPage() {
           </Space>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 12,
-            marginBottom: 12,
-            flexWrap: "wrap",
-          }}
-        >
-          <ListActionToolbar>
-            <Space wrap size={8}>
-              <Select
-                value={String(pageSize)}
-                style={{ width: 74 }}
-                options={[
-                  { value: "10", label: "10" },
-                  { value: "25", label: "25" },
-                  { value: "50", label: "50" },
-                ]}
-                onChange={(value) => {
-                  setPageSize(Number(value));
-                  setPage(1);
-                }}
-              />
-              <Typography.Text>{t("news.showEntries")}</Typography.Text>
-            </Space>
-          </ListActionToolbar>
-
-          <Space align="center">
-            <Typography.Text>{t("news.searchLabel")}</Typography.Text>
-            <Input
-              allowClear
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPage(1);
-              }}
-              prefix={<SearchOutlined style={{ color: "#999" }} />}
-              style={{ width: 220 }}
-            />
-          </Space>
-        </div>
+        <Space align="center">
+          <Typography.Text>{t("news.searchLabel")}</Typography.Text>
+          <Input
+            allowClear
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
+            prefix={<SearchOutlined style={{ color: "#999" }} />}
+            style={{ width: 220 }}
+          />
+        </Space>
 
         {filterOpen && (
           <Card

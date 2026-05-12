@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { App, Button, Card, Space, Table, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
@@ -21,6 +22,7 @@ import { useLocale } from "@/providers/locale-provider";
 export default function WebsitePopupsPage() {
   const { t } = useLocale();
   const { message } = App.useApp();
+  const router = useRouter();
   const [rows] = useState<PopupWindowRow[]>(() => buildPopupWindowsRows());
 
   const columns = useMemo<ColumnsType<PopupWindowRow>>(
@@ -53,7 +55,7 @@ export default function WebsitePopupsPage() {
               icon={<EditOutlined />}
               color="#13b8bc"
               title={t("common.edit")}
-              onClick={() => message.info(t("settings.comingSoon"))}
+              onClick={() => router.push(`/website/popups/${record.id}/edit`)}
             />
             <CircleIconActionButton
               icon={record.active ? <PauseOutlined /> : <CaretRightOutlined />}
@@ -71,7 +73,7 @@ export default function WebsitePopupsPage() {
         ),
       },
     ],
-    [t, message],
+    [t, message, router],
   );
 
   return (
@@ -102,7 +104,7 @@ export default function WebsitePopupsPage() {
             type="primary"
             icon={<PlusOutlined />}
             style={{ background: "#13b8bc", borderColor: "#13b8bc" }}
-            onClick={() => message.info(t("settings.comingSoon"))}
+            onClick={() => router.push("/website/popups/add")}
           >
             {t("popups.add")}
           </Button>

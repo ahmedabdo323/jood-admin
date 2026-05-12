@@ -164,8 +164,11 @@ export function StoreServicePointsPanel() {
           }
         />
 
+        <Typography.Text className="space-under-label">
+          {t("correspondence.storePoints.requiredCount")}
+        </Typography.Text>
         <Row gutter={[12, 12]} align="middle" style={{ marginBottom: 12 }}>
-          <Col xs={24} md={14} lg={16}>
+          <Col xs={24} md={12}>
             <Input
               value={requiredCount}
               onChange={(event) =>
@@ -173,23 +176,11 @@ export function StoreServicePointsPanel() {
               }
             />
           </Col>
-          <Col xs={24} md={10} lg={8}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 8,
-              }}
-            >
-              <Typography.Text>
-                {t("correspondence.storePoints.requiredCount")}
-              </Typography.Text>
-              <Typography.Text>
-                {t("correspondence.storePoints.requiredAmount")}{" "}
-                {requiredAmount} {t("correspondence.storePoints.currency")}
-              </Typography.Text>
-            </div>
+          <Col xs={24} md={12}>
+            <Typography.Text>
+              {t("correspondence.storePoints.requiredAmount")} {requiredAmount}{" "}
+              {t("correspondence.storePoints.currency")}
+            </Typography.Text>
           </Col>
         </Row>
 
@@ -231,34 +222,15 @@ export function StoreServicePointsPanel() {
         </Button>
 
         <div style={{ marginTop: 18 }}>
-          <Space wrap size={8} style={{ marginBottom: 12 }}>
-            <Button
-              type="primary"
-              icon={<MenuOutlined />}
-              size="small"
-              style={{ minWidth: 36 }}
-            />
-            <SecondaryActionButton>CSV</SecondaryActionButton>
-            <SecondaryActionButton icon={<FileExcelOutlined />}>
-              {t("transfers.exportExcel")}
-            </SecondaryActionButton>
-            <Select
-              value={pageSize}
-              style={{ width: 80 }}
-              options={[
-                { value: 10, label: "10" },
-                { value: 25, label: "25" },
-                { value: 50, label: "50" },
-              ]}
-              onChange={(value) => {
-                setPageSize(value);
-                setPage(1);
-              }}
-            />
-            <Typography.Text type="secondary">
-              {t("settings.messages.show")}
-            </Typography.Text>
-          </Space>
+          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+            <Space wrap size={8}>
+              <SecondaryActionButton>CSV</SecondaryActionButton>
+              <SecondaryActionButton icon={<FileExcelOutlined />}>
+                {t("transfers.exportExcel")}
+              </SecondaryActionButton>
+            </Space>
+          </div>
+     
 
           <DataTable<StorePointsRequestRow>
             noCard

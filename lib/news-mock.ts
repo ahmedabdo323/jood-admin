@@ -8,6 +8,10 @@ export interface NewsRow {
   status: NewsStatus;
 }
 
+export function findNewsById(id: string): NewsRow | undefined {
+  return buildNewsRows().find((row) => row.id === id);
+}
+
 export function buildNewsRows(): NewsRow[] {
   return [
     {

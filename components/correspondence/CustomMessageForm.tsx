@@ -49,12 +49,15 @@ export function CustomMessageForm() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "minmax(0, 1fr) 180px",
+            gridTemplateColumns: " 180px minmax(0, 1fr)",
             alignItems: "center",
             gap: 16,
             marginBottom: 18,
           }}
         >
+          <Typography.Text strong style={{ textAlign: "start" }}>
+            {t("correspondence.custom.phoneNumber")}
+          </Typography.Text>
           <Input
             size="large"
             value={phone}
@@ -74,29 +77,19 @@ export function CustomMessageForm() {
             }
             style={{ width: "100%" }}
           />
-          <Typography.Text strong style={{ textAlign: "start" }}>
-            {t("correspondence.custom.phoneNumber")}
-          </Typography.Text>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(0, 1fr) 180px",
-            alignItems: "start",
-            gap: 16,
-          }}
-        >
+        <div>
+          <Typography.Text strong style={{ textAlign: "start", marginTop: 8 }}>
+            {t("correspondence.form.messageContent")}
+          </Typography.Text>
           <TextArea
             value={content}
             onChange={(event) => setContent(event.target.value)}
             autoSize={{ minRows: 6, maxRows: 10 }}
             placeholder={t("correspondence.form.messagePlaceholder")}
-            style={{ borderRadius: 8 }}
+            style={{ borderRadius: 8, marginTop: 20  }}
           />
-          <Typography.Text strong style={{ textAlign: "start", marginTop: 8 }}>
-            {t("correspondence.form.messageContent")}
-          </Typography.Text>
         </div>
       </div>
 

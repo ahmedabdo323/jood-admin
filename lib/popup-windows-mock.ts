@@ -4,6 +4,8 @@ export interface PopupWindowRow {
   /** i18n key suffix, e.g. "home" -> popups.displayLocation.home */
   locationKey: string;
   active: boolean;
+  /** Optional HTML body for edit form prefill */
+  content?: string;
 }
 
 export function buildPopupWindowsRows(): PopupWindowRow[] {
@@ -15,4 +17,8 @@ export function buildPopupWindowsRows(): PopupWindowRow[] {
       active: true,
     },
   ];
+}
+
+export function findPopupWindowById(id: string): PopupWindowRow | undefined {
+  return buildPopupWindowsRows().find((r) => r.id === id);
 }

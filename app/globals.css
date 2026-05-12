@@ -86,3 +86,8 @@ html[dir="rtl"] .maintenance-quill-wrap .ql-editor.ql-blank::before {
 .modern-scrollbar::-webkit-scrollbar-track {
   margin: 20px 0;
 }
+
+.space-under-label {
+  display: block;
+  margin-bottom: 12px !important;
+}

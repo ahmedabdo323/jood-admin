@@ -17,7 +17,6 @@ import {
   DeleteOutlined,
   ExportOutlined,
   FileExcelOutlined,
-  MenuOutlined,
   SearchOutlined,
 } from "@ant-design/icons";
 import { DataTable, SecondaryActionButton } from "@/components/table";
@@ -175,14 +174,11 @@ export function CorrespondenceHistoryPanel() {
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
+            justifyContent: "end",
             gap: 12,
             marginBottom: 12,
           }}
         >
-          <Typography.Title level={4} style={{ margin: 0 }}>
-            {t("correspondence.pages.history")}
-          </Typography.Title>
           <Space wrap>
             <SecondaryActionButton icon={<ExportOutlined />}>
               {t("correspondence.history.actions.resendTwoDays")}
@@ -190,18 +186,22 @@ export function CorrespondenceHistoryPanel() {
             <SecondaryActionButton icon={<ExportOutlined />}>
               {t("correspondence.history.actions.resendUndelivered")}
             </SecondaryActionButton>
+            <SecondaryActionButton icon={<FileExcelOutlined />}>
+            {t("transfers.exportExcel")}
+          </SecondaryActionButton>
           </Space>
         </div>
 
         <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
           <Col xs={24} md={8}>
-            <Button
-              type="primary"
-              icon={<SearchOutlined />}
-              style={{ width: "100%", borderRadius: 10 }}
-            >
-              {t("common.search")}
-            </Button>
+            <Input
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSinglePage(1);
+              }}
+              placeholder={t("correspondence.history.filters.keyword")}
+            />
           </Col>
           <Col xs={24} md={8}>
             <Select
@@ -220,45 +220,17 @@ export function CorrespondenceHistoryPanel() {
               ]}
             />
           </Col>
+
           <Col xs={24} md={8}>
-            <Input
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setSinglePage(1);
-              }}
-              placeholder={t("correspondence.history.filters.keyword")}
-            />
+            <Button
+              type="primary"
+              icon={<SearchOutlined />}
+              style={{ width: "100%", borderRadius: 10 }}
+            >
+              {t("common.search")}
+            </Button>
           </Col>
         </Row>
-
-        <Space wrap size={8} style={{ marginBottom: 12 }}>
-          <Button
-            type="primary"
-            icon={<MenuOutlined />}
-            size="small"
-            style={{ minWidth: 36 }}
-          />
-          <SecondaryActionButton icon={<FileExcelOutlined />}>
-            {t("transfers.exportExcel")}
-          </SecondaryActionButton>
-          <Select
-            value={singlePageSize}
-            style={{ width: 80 }}
-            options={[
-              { value: 10, label: "10" },
-              { value: 25, label: "25" },
-              { value: 50, label: "50" },
-            ]}
-            onChange={(value) => {
-              setSinglePageSize(value);
-              setSinglePage(1);
-            }}
-          />
-          <Typography.Text type="secondary">
-            {t("settings.messages.show")}
-          </Typography.Text>
-        </Space>
 
         <DataTable<CorrespondenceSingleHistoryRow>
           noCard
@@ -292,32 +264,11 @@ export function CorrespondenceHistoryPanel() {
           {t("correspondence.history.bulk.title")}
         </Typography.Title>
 
-        <Space wrap size={8} style={{ marginBottom: 12 }}>
-          <Button
-            type="primary"
-            icon={<MenuOutlined />}
-            size="small"
-            style={{ minWidth: 36 }}
-          />
+        <Space wrap size={8} style={{ marginBottom: 12, display: "flex", justifyContent: "end" }}>
+         
           <SecondaryActionButton>
             {t("correspondence.history.bulk.copy")}
           </SecondaryActionButton>
-          <Select
-            value={bulkPageSize}
-            style={{ width: 80 }}
-            options={[
-              { value: 10, label: "10" },
-              { value: 25, label: "25" },
-              { value: 50, label: "50" },
-            ]}
-            onChange={(value) => {
-              setBulkPageSize(value);
-              setBulkPage(1);
-            }}
-          />
-          <Typography.Text type="secondary">
-            {t("settings.messages.show")}
-          </Typography.Text>
         </Space>
 
         <DataTable<CorrespondenceBulkHistoryRow>
