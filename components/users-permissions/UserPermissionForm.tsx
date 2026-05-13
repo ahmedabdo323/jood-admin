@@ -98,7 +98,7 @@ export function UserPermissionForm({
       <Typography.Text style={{ paddingTop: 8, flexShrink: 0 }}>
         {label}
       </Typography.Text>
-      <div style={{ flex: "1 1 360px", maxWidth: 440, minWidth: 0 }}>
+      <div style={{ flex: "1", maxWidth: "80%", minWidth: 0 }}>
         {item}
       </div>
     </div>

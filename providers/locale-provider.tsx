@@ -59,6 +59,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "common.language": "Language",
     "common.english": "English",
     "common.arabic": "العربية",
+    "common.browsePlatform": "Browse platform",
 
     "layout.appName": "Jood Admin",
     "layout.collapse": "Collapse sidebar",
@@ -610,7 +611,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "support.dashboardGuide.pageTitle": "Dashboard guide",
     "support.dashboardGuide.breadcrumbPages": "Operation guide pages",
     "support.dashboardGuide.subtitle": "Manage dashboard guide resources",
+    "support.dashboardGuide.headerCta": "Operating guide",
     "support.systemUpdates.pageTitle": "System updates",
+    "support.systemUpdates.headerCta": "Updates",
     "support.systemUpdates.subtitle": "Manage technical support updates",
     "support.systemUpdates.excel": "Excel",
     "support.systemUpdates.table.alert": "Alert",
@@ -623,7 +626,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "usersPermissions.header.addUser": "Add user",
     "usersPermissions.header.logoutAll": "Log out all accounts",
     "usersPermissions.list.csv": "CSV",
-    "usersPermissions.list.excel": "Excel",
+    "usersPermissions.list.exportExcel": "Excel",
     "usersPermissions.list.showEntries": "Show",
     "usersPermissions.list.paginationTotal":
       "Showing {from} to {to} of {total} entries",
@@ -1255,6 +1258,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "common.language": "اللغة",
     "common.english": "English",
     "common.arabic": "العربية",
+    "common.browsePlatform": "استعراض المنصة",
 
     "layout.appName": "جود أدمن",
     "layout.collapse": "طي القائمة",
@@ -1796,7 +1800,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "support.dashboardGuide.pageTitle": "دليل لوحة المعلومات",
     "support.dashboardGuide.breadcrumbPages": "صفحات دليل التشغيل",
     "support.dashboardGuide.subtitle": "إدارة موارد دليل لوحة المعلومات",
+    "support.dashboardGuide.headerCta": "دليل التشغيل",
     "support.systemUpdates.pageTitle": "تحديثات النظام",
+    "support.systemUpdates.headerCta": "التحديثات",
     "support.systemUpdates.subtitle": "إدارة تحديثات الدعم الفني",
     "support.systemUpdates.excel": "Excel",
     "support.systemUpdates.table.alert": "التنبيه",
@@ -1809,7 +1815,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "usersPermissions.header.addUser": "إضافة مستخدم",
     "usersPermissions.header.logoutAll": "تسجيل خروج لكل الحسابات",
     "usersPermissions.list.csv": "CSV",
-    "usersPermissions.list.excel": "Excel",
+    "usersPermissions.list.exportExcel": "تصدير أكسل",
     "usersPermissions.list.showEntries": "أظهر",
     "usersPermissions.list.paginationTotal":
       "إظهار {from} إلى {to} من أصل {total} مدخل",
