@@ -9,11 +9,11 @@ import { AssociationProfileTabs } from "@/components/association/AssociationProf
 import { useLocale } from "@/providers/locale-provider";
 
 export default function AssociationProfilePage() {
-  const { t } = useLocale();
+  const { t, direction } = useLocale();
   const router = useRouter();
 
   return (
-    <div>
+    <div dir={direction}>
       <PageBreadcrumb
         title={t("sidebar.associationData")}
         subtitle={t("dashboard.welcome")}

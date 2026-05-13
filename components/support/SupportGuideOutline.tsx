@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Collapse, Typography } from "antd";
-import { DownOutlined, LeftOutlined } from "@ant-design/icons";
+import { DownOutlined, LeftOutlined, RightOutlined } from "@ant-design/icons";
 import { useLocale } from "@/providers/locale-provider";
 
 export interface SupportGuideSectionItem {
@@ -57,8 +57,10 @@ export function SupportGuideOutline({
         ),
         extra: activeSectionIds.includes(section.id) ? (
           <DownOutlined style={{ color: "#5b6b84", fontSize: 11 }} />
-        ) : (
+        ) : direction === "rtl" ? (
           <LeftOutlined style={{ color: "#5b6b84", fontSize: 11 }} />
+        ) : (
+          <RightOutlined style={{ color: "#5b6b84", fontSize: 11 }} />
         ),
         showArrow: false,
         styles: {

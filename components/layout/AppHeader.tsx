@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ConfigProvider,
@@ -10,6 +10,7 @@ import {
   Dropdown,
   Avatar,
   Typography,
+  Badge,
 } from "antd";
 import {
   MenuFoldOutlined,
@@ -20,8 +21,11 @@ import {
   QuestionCircleOutlined,
   SyncOutlined,
   ExportOutlined,
+  BellOutlined,
+  GiftOutlined,
 } from "@ant-design/icons";
 import { useLocale } from "@/providers/locale-provider";
+import { HEADER_NOTIFICATIONS_MOCK } from "@/lib/header-notifications-mock";
 
 const { Header } = Layout;
 const { Text } = Typography;
@@ -32,15 +36,138 @@ interface AppHeaderProps {
 }
 
 const platformBrowseUrl = process.env.NEXT_PUBLIC_PLATFORM_URL?.trim() || "/";
+const notificationsListUrl = "/support/requests";
+const teal = "var(--jood-dashboard-primary, #13b8bc)";
+const tealSoftBg = "rgba(19, 184, 188, 0.14)";
+const tealFooterBg = "rgba(19, 184, 188, 0.12)";
 
 export function AppHeader({ collapsed, onToggle }: AppHeaderProps) {
   const router = useRouter();
   const { locale, setLocale, t } = useLocale();
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const notificationCount = HEADER_NOTIFICATIONS_MOCK.length;
+
+  const notificationsPanel = useMemo(
+    () => (
+      <div
+        style={{
+          width: 360,
+          maxWidth: "calc(100vw - 32px)",
+          padding: "16px 16px 14px",
+          background: "#fff",
+          borderRadius: 12,
+          boxShadow:
+            "0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05)",
+        }}
+      >
+        <Typography.Text
+          strong
+          style={{
+            display: "block",
+            marginBottom: 12,
+            color: teal,
+            fontSize: 15,
+            textAlign: "start",
+          }}
+        >
+          {t("notifications.title")}
+        </Typography.Text>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          {HEADER_NOTIFICATIONS_MOCK.map((n) => (
+            <button
+              key={n.id}
+              type="button"
+              onClick={() => {
+                setNotificationsOpen(false);
+                router.push(notificationsListUrl);
+              }}
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 12,
+                width: "100%",
+                padding: "10px 8px",
+                margin: 0,
+                border: "none",
+                borderRadius: 10,
+                background: "transparent",
+                cursor: "pointer",
+                textAlign: "start",
+              }}
+            >
+              <div
+                style={{
+                  flexShrink: 0,
+                  width: 44,
+                  height: 44,
+                  borderRadius: "50%",
+                  background: tealSoftBg,
+                  color: teal,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 20,
+                }}
+              >
+                <GiftOutlined />
+              </div>
+              <div style={{ minWidth: 0, paddingTop: 2 }}>
+                <Typography.Text
+                  style={{
+                    display: "block",
+                    fontWeight: 600,
+                    color: "#262626",
+                    fontSize: 14,
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {t(n.titleKey)}
+                </Typography.Text>
+                <Typography.Text
+                  type="secondary"
+                  style={{
+                    display: "block",
+                    marginTop: 4,
+                    fontSize: 13,
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {t(n.subtitleKey)}
+                </Typography.Text>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <Button
+          type="text"
+          block
+          onClick={() => {
+            setNotificationsOpen(false);
+            router.push(notificationsListUrl);
+          }}
+          style={{
+            marginTop: 12,
+            height: 40,
+            borderRadius: 10,
+            background: tealFooterBg,
+            color: teal,
+            fontWeight: 600,
+          }}
+        >
+          {t("notifications.all")}
+        </Button>
+      </div>
+    ),
+    [router, t],
+  );
 
   return (
     <Header
       style={{
-        background: "#fff",
+        background: "var(--jood-sidebar-bg, #ffffff)",
+
         padding: "0 24px",
         display: "flex",
         alignItems: "center",
@@ -56,7 +183,7 @@ export function AppHeader({ collapsed, onToggle }: AppHeaderProps) {
         type="text"
         icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
         onClick={onToggle}
-        style={{ fontSize: 16 }}
+        style={{ fontSize: 16, color: "#fff" }}
       />
 
       <Space size={16}>
@@ -132,9 +259,39 @@ export function AppHeader({ collapsed, onToggle }: AppHeaderProps) {
           }}
           trigger={["click"]}
         >
-          <Button type="text" icon={<GlobalOutlined />}>
+          <Button
+            type="text"
+            icon={<GlobalOutlined />}
+            style={{ color: "#fff" }}
+          >
             {locale === "ar" ? "العربية" : "EN"}
           </Button>
+        </Dropdown>
+
+        <Dropdown
+          open={notificationsOpen}
+          onOpenChange={setNotificationsOpen}
+          trigger={["click"]}
+          placement={locale === "ar" ? "bottomLeft" : "bottomRight"}
+          dropdownRender={() => notificationsPanel}
+        >
+          <span
+            style={{ display: "inline-flex", cursor: "pointer", lineHeight: 0 }}
+          >
+            <Badge
+              count={notificationCount}
+              size="small"
+              color={teal}
+              offset={[6, -2]}
+              styles={{ indicator: { boxShadow: "none" } }}
+            >
+              <Button
+                type="text"
+                icon={<BellOutlined style={{ fontSize: 18 }} />}
+                style={{ color: "#fff" }}
+              />
+            </Badge>
+          </span>
         </Dropdown>
 
         <Dropdown
@@ -164,7 +321,9 @@ export function AppHeader({ collapsed, onToggle }: AppHeaderProps) {
             >
               A
             </Avatar>
-            <Text strong>Admin</Text>
+            <Text strong style={{ color: "#fff" }}>
+              Admin
+            </Text>
           </Space>
         </Dropdown>
       </Space>

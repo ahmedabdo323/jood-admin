@@ -36,7 +36,7 @@ export default function EditAssociationProfilePage() {
             icon={<EyeOutlined />}
             onClick={() => router.push("/association/profile")}
           >
-            عرض بيانات الجمعية
+            {t("association.profile.edit.viewAssociationData")}
           </Button>
         </Space>
         <AssociationProfileTabs mode="edit" />

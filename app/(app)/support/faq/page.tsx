@@ -1,23 +1,29 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { Card } from "antd";
 import { PageBreadcrumb } from "@/components/layout";
 import { SupportFaqList } from "@/components/support";
-import { SUPPORT_FAQ_MOCK_ROWS } from "@/lib/support-faq-mock";
+import { buildSupportFaqMockRows } from "@/lib/support-faq-mock";
 import { useLocale } from "@/providers/locale-provider";
 
 export default function SupportFaqPage() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+
+  const faqItems = useMemo(() => buildSupportFaqMockRows(t), [locale, t]);
 
   return (
     <div>
       <PageBreadcrumb
         title={t("support.faq.pageTitle")}
-        items={[{ label: t("support.faq.pageTitle") }]}
+        subtitle={t("support.faq.subtitle")}
+        items={[
+          { label: t("sidebar.support") },
+          { label: t("sidebar.supportFaq") },
+        ]}
       />
       <Card style={{ borderRadius: 12 }} styles={{ body: { padding: 12 } }}>
-        <SupportFaqList items={SUPPORT_FAQ_MOCK_ROWS} />
+        <SupportFaqList items={faqItems} />
       </Card>
     </div>
   );

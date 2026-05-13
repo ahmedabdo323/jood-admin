@@ -32,6 +32,7 @@ import {
   UserOutlined,
 } from "@ant-design/icons";
 import { InterfaceThemeTab } from "@/components/association/InterfaceThemeTab";
+import { useLocale } from "@/providers/locale-provider";
 import {
   DEFAULT_ASSOCIATION_THEME,
   loadAssociationTheme,
@@ -39,12 +40,12 @@ import {
   type AssociationTheme,
 } from "@/lib/association-theme";
 import {
-  basicInfoInitialValues,
-  bankAccountsInitialValues,
-  billingInitialValues,
+  buildBankAccounts,
+  buildBasicInfoFields,
+  buildBillingInitialValues,
+  buildContactCards,
+  buildDonationSections,
   billingOtherRowsInitialValues,
-  contactCardsInitialValues,
-  donationSectionsInitialValues,
   type BankAccountRow,
   type BillingData,
   type BillingOtherRow,
@@ -52,6 +53,8 @@ import {
   type DonationSectionRow,
   type ProfileMode,
 } from "@/components/association/profile-data";
+
+type TFn = (key: string, params?: Record<string, string | number>) => string;
 
 type AssociationProfileTabsProps = {
   mode: ProfileMode;
@@ -78,7 +81,7 @@ function sectionTitle(text: string) {
   );
 }
 
-function saveButton(onClick: () => void) {
+function saveButton(onClick: () => void, label: string) {
   return (
     <Button
       type="primary"
@@ -91,7 +94,7 @@ function saveButton(onClick: () => void) {
       }}
       onClick={onClick}
     >
-      حفظ
+      {label}
     </Button>
   );
 }
@@ -126,7 +129,7 @@ function EditRow({ label, control, hint }: EditRowProps) {
   );
 }
 
-function uploadActions(previewLabel: string) {
+function uploadActions(t: TFn, previewLabel: string) {
   return (
     <Space size={10} wrap>
       <div
@@ -146,10 +149,10 @@ function uploadActions(previewLabel: string) {
         {previewLabel}
       </div>
       <Button icon={<UploadOutlined />} style={{ color: "#2563eb" }}>
-        تحميل
+        {t("association.profile.upload.load")}
       </Button>
       <Button danger icon={<DeleteOutlined />}>
-        حذف
+        {t("association.profile.upload.remove")}
       </Button>
     </Space>
   );
@@ -204,6 +207,7 @@ function booleanIcon(value: boolean) {
 }
 
 function ThemeReadonlySummary() {
+  const { t } = useLocale();
   const [theme, setTheme] = useState<AssociationTheme>(
     DEFAULT_ASSOCIATION_THEME,
   );
@@ -241,19 +245,36 @@ function ThemeReadonlySummary() {
     <Card bordered={false} styles={{ body: { padding: 0 } }}>
       <Space direction="vertical" size={14} style={{ width: "100%" }}>
         <Typography.Text style={{ color: "#13b8bc", fontWeight: 600 }}>
-          الواجهة
+          {t("association.profile.theme.title")}
         </Typography.Text>
         <Typography.Text type="secondary">
-          هذه الصفحة للعرض فقط. يمكن تعديل ألوان الواجهة من صفحة تعديل بيانات
-          الجمعية.
+          {t("association.profile.theme.readonlyIntro")}
         </Typography.Text>
         <Space wrap size={[14, 10]}>
-          {colorSwatch("لوحة المعلومات", theme.dashboardPrimary)}
-          {colorSwatch("الموقع - أساسي", theme.websitePrimary)}
-          {colorSwatch("الموقع - ثانوي", theme.websiteSecondary)}
-          {colorSwatch("الموقع - مميز", theme.websiteAccent)}
-          {colorSwatch("القائمة - خلفية", theme.sidebarBackground)}
-          {colorSwatch("القائمة - تمييز", theme.sidebarAccent)}
+          {colorSwatch(
+            t("association.profile.theme.swatch.dashboard"),
+            theme.dashboardPrimary,
+          )}
+          {colorSwatch(
+            t("association.profile.theme.swatch.websitePrimary"),
+            theme.websitePrimary,
+          )}
+          {colorSwatch(
+            t("association.profile.theme.swatch.websiteSecondary"),
+            theme.websiteSecondary,
+          )}
+          {colorSwatch(
+            t("association.profile.theme.swatch.websiteAccent"),
+            theme.websiteAccent,
+          )}
+          {colorSwatch(
+            t("association.profile.theme.swatch.sidebarBg"),
+            theme.sidebarBackground,
+          )}
+          {colorSwatch(
+            t("association.profile.theme.swatch.sidebarAccent"),
+            theme.sidebarAccent,
+          )}
         </Space>
       </Space>
     </Card>
@@ -262,84 +283,97 @@ function ThemeReadonlySummary() {
 
 export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
   const isEdit = mode === "edit";
+  const { t, locale, direction } = useLocale();
   const { message } = App.useApp();
 
-  const [basicInfo, setBasicInfo] = useState(basicInfoInitialValues);
-  const [contacts, setContacts] = useState<ContactCard[]>(
-    contactCardsInitialValues,
+  const [basicInfo, setBasicInfo] = useState(() => buildBasicInfoFields(t));
+  const [contacts, setContacts] = useState<ContactCard[]>(() =>
+    buildContactCards(t),
   );
-  const [bankRows, setBankRows] = useState<BankAccountRow[]>(
-    bankAccountsInitialValues,
+  const [bankRows, setBankRows] = useState<BankAccountRow[]>(() =>
+    buildBankAccounts(t),
   );
-  const [billingData, setBillingData] =
-    useState<BillingData>(billingInitialValues);
+  const [billingData, setBillingData] = useState<BillingData>(() =>
+    buildBillingInitialValues(t),
+  );
   const [billingOtherRows, setBillingOtherRows] = useState<BillingOtherRow[]>(
     billingOtherRowsInitialValues,
   );
   const [donationSections, setDonationSections] = useState<
     DonationSectionRow[]
-  >(donationSectionsInitialValues);
+  >(() => buildDonationSections(t));
 
-  const saveTab = (tabLabel: string) => {
-    message.success(`تم حفظ ${tabLabel} بنجاح`);
+  useEffect(() => {
+    setBasicInfo(buildBasicInfoFields(t));
+    setContacts(buildContactCards(t));
+    setBankRows(buildBankAccounts(t));
+    setBillingData(buildBillingInitialValues(t));
+    setBillingOtherRows(billingOtherRowsInitialValues);
+    setDonationSections(buildDonationSections(t));
+  }, [locale, t]);
+
+  const saveTab = (tabMessageKey: string) => {
+    message.success(
+      t("association.profile.message.saved", { tab: t(tabMessageKey) }),
+    );
   };
 
   const basicInfoItems = useMemo(
     () =>
       basicInfo.map((item) => ({
         key: item.key,
-        label: item.label,
+        label: t(item.labelKey),
         children: item.value || "—",
       })),
-    [basicInfo],
+    [basicInfo, t],
   );
 
   const billingInfoItems = useMemo(
     () => [
       {
         key: "invoiceLabel",
-        label: "بيانات الفوترة الافتراضية",
+        label: t("association.profile.billing.defaultInvoice"),
         children: billingData.invoiceLabel || "—",
       },
       {
         key: "associationName",
-        label: "اسم الجمعية (مطابق لترخيص الجمعية)",
+        label: t("association.profile.billing.associationNameLicense"),
         children: billingData.associationName || "—",
       },
       {
         key: "licenseImage",
-        label: "صورة ترخيص المتجر من المركز الوطني",
-        children: uploadActions(billingData.nationalLicenseImageLabel),
+        label: t("association.profile.billing.nationalCenterLicenseImage"),
+        children: uploadActions(t, billingData.nationalLicenseImageLabel),
       },
       {
         key: "address",
-        label: "العنوان الوطني",
+        label: t("association.profile.billing.nationalAddress"),
         children: billingData.nationalAddress || "—",
       },
       {
         key: "addressDoc",
-        label: "مستند العنوان الوطني",
-        children: uploadActions(billingData.nationalAddressDocumentLabel),
+        label: t("association.profile.billing.nationalAddressDoc"),
+        children: uploadActions(t, billingData.nationalAddressDocumentLabel),
       },
       {
         key: "noTax",
-        label: "لا يوجد شهادة تسجيل ضريبي",
+        label: t("association.profile.billing.noTaxCert"),
         children: (
           <Checkbox checked={billingData.hasNoTaxRegistration} disabled />
         ),
       },
       {
         key: "unified700",
-        label: "الرقم الوطني الموحد 700",
+        label: t("association.profile.billing.unified700"),
         children: billingData.unifiedNumber700 || "—",
       },
       {
         key: "unified700Doc",
-        label: "مستند الرقم الوطني الموحد 700",
-        children: uploadActions(billingData.unifiedNumberDocumentLabel),
+        label: t("association.profile.billing.unified700Doc"),
+        children: uploadActions(t, billingData.unifiedNumberDocumentLabel),
       },
     ],
-    [billingData],
+    [billingData, t],
   );
 
   const updateBasicInfo = (key: string, value: string) => {
@@ -379,15 +413,15 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
   const tabsItems = [
     {
       key: "basic",
-      label: "البيانات الأساسية",
+      label: t("association.profile.tabs.basic"),
       children: isEdit ? (
         <Card bordered={false} styles={{ body: { padding: 0 } }}>
           <Space direction="vertical" size={14} style={{ width: "100%" }}>
-            {sectionTitle("بيانات الجمعية")}
+            {sectionTitle(t("association.profile.sections.associationDetails"))}
             {basicInfo.map((field) => (
               <EditRow
                 key={field.key}
-                label={field.label}
+                label={t(field.labelKey)}
                 control={
                   field.key === "summary" ? (
                     <Input.TextArea
@@ -417,7 +451,10 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 marginTop: 12,
               }}
             >
-              {saveButton(() => saveTab("البيانات الأساسية"))}
+              {saveButton(
+                () => saveTab("association.profile.saveTab.basic"),
+                t("common.save"),
+              )}
             </div>
           </Space>
         </Card>
@@ -436,7 +473,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
     },
     {
       key: "contact",
-      label: "بيانات التواصل",
+      label: t("association.profile.tabs.contact"),
       children: isEdit ? (
         <Card bordered={false} styles={{ body: { padding: 0 } }}>
           <Space direction="vertical" size={22} style={{ width: "100%" }}>
@@ -447,12 +484,14 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 size={12}
                 style={{ width: "100%" }}
               >
-                {sectionTitle(contact.role)}
+                {sectionTitle(t(contact.roleKey))}
                 <EditRow
                   label={
-                    contact.role === "حسابات شركات التسويق"
-                      ? "اسم المسؤول"
-                      : `اسم ${contact.role}`
+                    contact.key === "social-accounts"
+                      ? t("association.profile.contact.responsibleName")
+                      : t("association.profile.contact.nameForRole", {
+                          role: t(contact.roleKey),
+                        })
                   }
                   control={
                     <Input
@@ -464,10 +503,12 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     />
                   }
                 />
-                {contact.role !== "حسابات شركات التسويق" ? (
+                {contact.key !== "social-accounts" ? (
                   <>
                     <EditRow
-                      label={`جوال ${contact.role}`}
+                      label={t("association.profile.contact.mobileForRole", {
+                        role: t(contact.roleKey),
+                      })}
                       control={
                         <Input
                           value={contact.phone}
@@ -481,7 +522,9 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                       }
                     />
                     <EditRow
-                      label={`البريد الإلكتروني ${contact.role}`}
+                      label={t("association.profile.contact.emailForRole", {
+                        role: t(contact.roleKey),
+                      })}
                       control={
                         <Input
                           value={contact.email ?? ""}
@@ -499,7 +542,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 {contact.key === "site-manager" ? (
                   <>
                     <EditRow
-                      label="جوال التبرعات"
+                      label={t("association.profile.contact.donationsMobile")}
                       control={
                         <Input
                           value={contact.iban ?? ""}
@@ -511,7 +554,9 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                       }
                     />
                     <EditRow
-                      label="تفعيل استثمار التحويل البنكي"
+                      label={t(
+                        "association.profile.contact.enableBankTransfer",
+                      )}
                       control={
                         <Checkbox
                           checked={Boolean(contact.bankTransferEnabled)}
@@ -521,12 +566,12 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                             })
                           }
                         >
-                          نعم
+                          {t("common.yes")}
                         </Checkbox>
                       }
                     />
                     <EditRow
-                      label="تفعيل استثمار عمليات المتجر"
+                      label={t("association.profile.contact.enableStoreOps")}
                       control={
                         <Checkbox
                           checked={Boolean(contact.cashTransferEnabled)}
@@ -536,17 +581,17 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                             })
                           }
                         >
-                          نعم
+                          {t("common.yes")}
                         </Checkbox>
                       }
                     />
                   </>
                 ) : null}
-                {contact.role === "حسابات شركات التسويق"
+                {contact.key === "social-accounts"
                   ? (contact.emails ?? []).map((mail, idx) => (
                       <EditRow
                         key={`${contact.key}-email-${idx}`}
-                        label="البريد الإلكتروني للحساب التسويقي"
+                        label={t("association.profile.contact.marketingEmail")}
                         control={
                           <Input
                             value={mail}
@@ -560,14 +605,19 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                             }}
                           />
                         }
-                        hint="صاحب الحساب ملزم بإضافة بريد يتبع بالمعرفات الخاصة بالجمعية"
+                        hint={t(
+                          "association.profile.contact.marketingEmailHint",
+                        )}
                       />
                     ))
                   : null}
               </Space>
             ))}
             <div style={{ display: "flex", justifyContent: "flex-end" }}>
-              {saveButton(() => saveTab("بيانات التواصل"))}
+              {saveButton(
+                () => saveTab("association.profile.saveTab.contact"),
+                t("common.save"),
+              )}
             </div>
           </Space>
         </Card>
@@ -590,7 +640,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 />
                 <div style={{ flex: 1 }}>
                   <Typography.Text strong>
-                    {contact.role} : {contact.name || "—"}
+                    {t(contact.roleKey)} : {contact.name || "—"}
                   </Typography.Text>
                   <div style={{ marginTop: 8, color: "#64748b" }}>
                     <Space wrap size={18}>
@@ -625,11 +675,11 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
     },
     {
       key: "bank",
-      label: "الحسابات البنكية",
+      label: t("association.profile.tabs.bank"),
       children: (
         <Card bordered={false} styles={{ body: { padding: 0 } }}>
           <Space direction="vertical" size={12} style={{ width: "100%" }}>
-            {sectionTitle("الحسابات البنكية")}
+            {sectionTitle(t("association.profile.sections.bankAccounts"))}
             {isEdit ? (
               <Button
                 type="default"
@@ -647,7 +697,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                   ])
                 }
               >
-                اضافة حساب بنكي جديد
+                {t("association.profile.addBankAccount")}
               </Button>
             ) : null}
             <Table
@@ -658,7 +708,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
               columns={[
                 { title: "#", dataIndex: "id", width: 64 },
                 {
-                  title: "البنك",
+                  title: t("association.profile.table.bank"),
                   dataIndex: "bank",
                   render: (_value: string, row: BankAccountRow) =>
                     isEdit ? (
@@ -673,7 +723,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     ),
                 },
                 {
-                  title: "الحساب",
+                  title: t("association.profile.table.account"),
                   dataIndex: "account",
                   render: (_value: string, row: BankAccountRow) =>
                     isEdit ? (
@@ -688,7 +738,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     ),
                 },
                 {
-                  title: "IBAN",
+                  title: t("association.profile.table.iban"),
                   dataIndex: "iban",
                   render: (_value: string, row: BankAccountRow) =>
                     isEdit ? (
@@ -705,7 +755,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 ...(isEdit
                   ? [
                       {
-                        title: "الخيارات",
+                        title: t("association.profile.table.options"),
                         key: "actions",
                         width: 120,
                         render: (_: unknown, row: BankAccountRow) => (
@@ -730,7 +780,10 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
             />
             {isEdit ? (
               <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                {saveButton(() => saveTab("الحسابات البنكية"))}
+                {saveButton(
+                  () => saveTab("association.profile.saveTab.bank"),
+                  t("common.save"),
+                )}
               </div>
             ) : null}
           </Space>
@@ -739,14 +792,14 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
     },
     {
       key: "billing",
-      label: "بيانات الفوترة",
+      label: t("association.profile.tabs.billing"),
       children: isEdit ? (
         <Space direction="vertical" size={20} style={{ width: "100%" }}>
           <Card bordered={false} styles={{ body: { padding: 0 } }}>
             <Space direction="vertical" size={12} style={{ width: "100%" }}>
-              {sectionTitle("بيانات الفوترة")}
+              {sectionTitle(t("association.profile.sections.billing"))}
               <EditRow
-                label="بيانات الفوترة الافتراضية"
+                label={t("association.profile.billing.defaultInvoice")}
                 control={
                   <Input
                     value={billingData.invoiceLabel}
@@ -758,7 +811,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 }
               />
               <EditRow
-                label="اسم الجمعية (مطابق لترخيص الجمعية)"
+                label={t("association.profile.billing.associationNameLicense")}
                 control={
                   <Input
                     value={billingData.associationName}
@@ -770,11 +823,14 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 }
               />
               <EditRow
-                label="صورة الترخيص"
-                control={uploadActions(billingData.nationalLicenseImageLabel)}
+                label={t("association.profile.billing.licenseImage")}
+                control={uploadActions(
+                  t,
+                  billingData.nationalLicenseImageLabel,
+                )}
               />
               <EditRow
-                label="العنوان الوطني"
+                label={t("association.profile.billing.nationalAddress")}
                 control={
                   <Input
                     value={billingData.nationalAddress}
@@ -786,13 +842,14 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 }
               />
               <EditRow
-                label="مستند العنوان الوطني"
+                label={t("association.profile.billing.nationalAddressDoc")}
                 control={uploadActions(
+                  t,
                   billingData.nationalAddressDocumentLabel,
                 )}
               />
               <EditRow
-                label="الرقم الوطني الموحد 700"
+                label={t("association.profile.billing.unified700")}
                 control={
                   <Input
                     value={billingData.unifiedNumber700}
@@ -804,11 +861,14 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 }
               />
               <EditRow
-                label="مستند الرقم الوطني الموحد 700"
-                control={uploadActions(billingData.unifiedNumberDocumentLabel)}
+                label={t("association.profile.billing.unified700Doc")}
+                control={uploadActions(
+                  t,
+                  billingData.unifiedNumberDocumentLabel,
+                )}
               />
               <EditRow
-                label="لا يوجد شهادة تسجيل ضريبي"
+                label={t("association.profile.billing.noTaxCert")}
                 control={
                   <Checkbox
                     checked={billingData.hasNoTaxRegistration}
@@ -821,7 +881,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
               {!billingData.hasNoTaxRegistration ? (
                 <>
                   <EditRow
-                    label="رقم التسجيل الضريبي"
+                    label={t("association.profile.billing.taxNumber")}
                     control={
                       <Input
                         value={billingData.taxRegistrationNumber}
@@ -833,8 +893,9 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     }
                   />
                   <EditRow
-                    label="شهادة التسجيل الضريبي"
+                    label={t("association.profile.billing.taxCert")}
                     control={uploadActions(
+                      t,
                       billingData.taxRegistrationDocumentLabel,
                     )}
                   />
@@ -848,7 +909,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
               <Typography.Text
                 style={{ color: "#13b8bc", fontWeight: 700, fontSize: 24 }}
               >
-                بيانات فوترة أخرى
+                {t("association.profile.sections.otherBilling")}
               </Typography.Text>
             }
           >
@@ -859,7 +920,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
               components={{ header: { cell: tableHeaderCell } }}
               columns={[
                 {
-                  title: "الاسم",
+                  title: t("association.profile.table.name"),
                   dataIndex: "name",
                   render: (_value: string, row: BillingOtherRow) => (
                     <Input
@@ -877,7 +938,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                   ),
                 },
                 {
-                  title: "العنوان الوطني",
+                  title: t("association.profile.billing.nationalAddress"),
                   dataIndex: "address",
                   render: (_value: string, row: BillingOtherRow) => (
                     <Input
@@ -895,7 +956,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                   ),
                 },
                 {
-                  title: "رقم التسجيل الضريبي",
+                  title: t("association.profile.billing.taxNumber"),
                   dataIndex: "taxNumber",
                   render: (_value: string, row: BillingOtherRow) => (
                     <Input
@@ -913,7 +974,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                   ),
                 },
                 {
-                  title: "إجراءات",
+                  title: t("association.profile.table.actions"),
                   key: "actions",
                   width: 90,
                   render: (_: unknown, row: BillingOtherRow) => (
@@ -930,7 +991,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                 },
               ]}
               dataSource={billingOtherRows}
-              locale={{ emptyText: "لا توجد بيانات" }}
+              locale={{ emptyText: t("common.noData") }}
             />
             <div
               style={{
@@ -955,9 +1016,12 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                   ])
                 }
               >
-                اضافة
+                {t("association.profile.add")}
               </Button>
-              {saveButton(() => saveTab("بيانات الفوترة"))}
+              {saveButton(
+                () => saveTab("association.profile.saveTab.billing"),
+                t("common.save"),
+              )}
             </div>
           </Card>
         </Space>
@@ -965,7 +1029,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
         <Space direction="vertical" size={16} style={{ width: "100%" }}>
           <Card bordered={false} styles={{ body: { padding: 0 } }}>
             <Typography.Text style={{ color: "#13b8bc", fontWeight: 600 }}>
-              بيانات الفوترة
+              {t("association.profile.sections.billing")}
             </Typography.Text>
             <Descriptions
               style={{ marginTop: 12 }}
@@ -980,7 +1044,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
           <Card
             title={
               <Typography.Text style={{ color: "#13b8bc", fontWeight: 600 }}>
-                بيانات فوترة أخرى
+                {t("association.profile.sections.otherBilling")}
               </Typography.Text>
             }
             styles={{ body: { padding: 0 } }}
@@ -992,9 +1056,18 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
               locale={{ emptyText: "—" }}
               components={{ header: { cell: tableHeaderCell } }}
               columns={[
-                { title: "الاسم", dataIndex: "name" },
-                { title: "العنوان الوطني", dataIndex: "address" },
-                { title: "رقم التسجيل الضريبي", dataIndex: "taxNumber" },
+                {
+                  title: t("association.profile.table.name"),
+                  dataIndex: "name",
+                },
+                {
+                  title: t("association.profile.billing.nationalAddress"),
+                  dataIndex: "address",
+                },
+                {
+                  title: t("association.profile.billing.taxNumber"),
+                  dataIndex: "taxNumber",
+                },
               ]}
               dataSource={billingOtherRows}
             />
@@ -1004,11 +1077,11 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
     },
     {
       key: "donationSections",
-      label: "أقسام التبرعات",
+      label: t("association.profile.tabs.donationSections"),
       children: (
         <Card bordered={false} styles={{ body: { padding: 0 } }}>
           <Space direction="vertical" size={12} style={{ width: "100%" }}>
-            {sectionTitle("أقسام التبرعات")}
+            {sectionTitle(t("association.profile.sections.donationSections"))}
             {isEdit ? (
               <Button
                 type="default"
@@ -1029,7 +1102,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                   ])
                 }
               >
-                اضافة
+                {t("association.profile.add")}
               </Button>
             ) : null}
             <Table
@@ -1040,7 +1113,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
               columns={[
                 { title: "#", dataIndex: "id", width: 55 },
                 {
-                  title: "الاسم",
+                  title: t("association.profile.table.name"),
                   dataIndex: "name",
                   render: (_value: string, row: DonationSectionRow) =>
                     isEdit ? (
@@ -1057,7 +1130,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     ),
                 },
                 {
-                  title: "عرضه في الصفحة الرئيسية",
+                  title: t("association.profile.table.showOnHome"),
                   dataIndex: "showInHome",
                   render: (value: boolean, row: DonationSectionRow) =>
                     isEdit ? (
@@ -1074,7 +1147,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     ),
                 },
                 {
-                  title: "عرضه في التبرع السريع",
+                  title: t("association.profile.table.showQuickDonate"),
                   dataIndex: "showInQuickDonate",
                   render: (value: boolean, row: DonationSectionRow) =>
                     isEdit ? (
@@ -1091,7 +1164,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     ),
                 },
                 {
-                  title: "عرضه في حملات المتبرعين",
+                  title: t("association.profile.table.showDonorCampaigns"),
                   dataIndex: "showInDonorCampaigns",
                   render: (value: boolean, row: DonationSectionRow) =>
                     isEdit ? (
@@ -1108,7 +1181,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     ),
                 },
                 {
-                  title: "رابط خارجي",
+                  title: t("association.profile.table.externalLink"),
                   dataIndex: "externalLink",
                   render: (
                     value: string | undefined,
@@ -1129,14 +1202,14 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        اضغط هنا
+                        {t("association.profile.link.clickHere")}
                       </Typography.Link>
                     ) : (
                       "—"
                     ),
                 },
                 {
-                  title: "الترتيب",
+                  title: t("association.profile.table.sortOrder"),
                   dataIndex: "sortOrder",
                   width: 92,
                   render: (value: number, row: DonationSectionRow) =>
@@ -1156,7 +1229,7 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                     ),
                 },
                 {
-                  title: "الحالة",
+                  title: t("association.profile.table.status"),
                   dataIndex: "active",
                   width: 98,
                   render: (value: boolean, row: DonationSectionRow) =>
@@ -1179,14 +1252,16 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
                           background: value ? "#f0fdf4" : "#f9fafb",
                         }}
                       >
-                        {value ? "مفعل" : "غير مفعل"}
+                        {value
+                          ? t("association.profile.tag.active")
+                          : t("association.profile.tag.inactive")}
                       </Tag>
                     ),
                 },
                 ...(isEdit
                   ? [
                       {
-                        title: "الخيارات",
+                        title: t("association.profile.table.options"),
                         key: "actions",
                         width: 210,
                         render: (_: unknown, row: DonationSectionRow) => (
@@ -1214,7 +1289,10 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
             />
             {isEdit ? (
               <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                {saveButton(() => saveTab("أقسام التبرعات"))}
+                {saveButton(
+                  () => saveTab("association.profile.saveTab.donations"),
+                  t("common.save"),
+                )}
               </div>
             ) : null}
           </Space>
@@ -1223,14 +1301,14 @@ export function AssociationProfileTabs({ mode }: AssociationProfileTabsProps) {
     },
     {
       key: "interface",
-      label: "الواجهة",
+      label: t("association.profile.tabs.interface"),
       children: isEdit ? <InterfaceThemeTab /> : <ThemeReadonlySummary />,
     },
   ];
 
   return (
     <Tabs
-      tabPosition="right"
+      tabPosition={direction === "rtl" ? "right" : "left"}
       items={tabsItems}
       defaultActiveKey="basic"
       style={{ minHeight: 480 }}

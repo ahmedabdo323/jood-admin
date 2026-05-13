@@ -1,32 +1,33 @@
 import type { SupportFaqItem } from "@/components/support";
 
-export const SUPPORT_FAQ_MOCK_ROWS: SupportFaqItem[] = [
-  {
-    id: "1",
-    question: "هل متجري جود مسجل في المركز السعودي لمعلومات الشبكة؟",
-    answer:
-      "الشركة ليس لها اختصاص بتسجيل الجمعية في المركز السعودي لمعلومات الشبكة، حيث ان المتجر تابع للنطاق الرئيسي للجمعية فإذا كانت الجمعية قامت بتسجيل نطاقها الرئيسي في المركز السعودي لمعلومات الشبكة فالمتجر مسجل بالتبعية، وإذا كانت الجمعية غير مسجلة نطاقها الرئيسي في المركز السعودي لمعلومات الشبكة فالمتجر غير مسجل بالتبعية.",
-    updatedAt: "Mar 02 2022",
-  },
-  {
-    id: "2",
-    question: "كيف يتم ربط المتجر الإلكتروني بموقع الجمعية الحالي؟",
-    answer:
-      "يمكن ربط المتجر الإلكتروني عبر إعدادات النطاق في لوحة المعلومات، وربط النطاق الفرعي بموقع الجمعية الحالي خلال دقائق.",
-    updatedAt: "Mar 02 2022",
-  },
-  {
-    id: "3",
-    question: "هل يمكن ربط المتجر بموقع الجمعية الحالي مباشرة دون نطاق فرعي؟",
-    answer:
-      "يفضل استخدام نطاق فرعي مستقل للمتجر لضمان الاستقرار وسهولة إدارة الإعدادات، ويمكن مناقشة الخيارات الأخرى مع الدعم الفني.",
-    updatedAt: "Mar 02 2022",
-  },
-  {
-    id: "4",
-    question: "ما هي طرق الدفع المعتمدة في النظام؟",
-    answer:
-      "يدعم النظام عدة وسائل دفع معتمدة ويمكن تفعيلها من الإعدادات حسب الاتفاقيات المفعلة في حساب الجمعية.",
-    updatedAt: "Mar 02 2022",
-  },
-];
+type TFn = (key: string, params?: Record<string, string | number>) => string;
+
+export function buildSupportFaqMockRows(t: TFn): SupportFaqItem[] {
+  const date = t("support.faq.mock.date");
+  return [
+    {
+      id: "1",
+      question: t("support.faq.mock.q1"),
+      answer: t("support.faq.mock.a1"),
+      updatedAt: date,
+    },
+    {
+      id: "2",
+      question: t("support.faq.mock.q2"),
+      answer: t("support.faq.mock.a2"),
+      updatedAt: date,
+    },
+    {
+      id: "3",
+      question: t("support.faq.mock.q3"),
+      answer: t("support.faq.mock.a3"),
+      updatedAt: date,
+    },
+    {
+      id: "4",
+      question: t("support.faq.mock.q4"),
+      answer: t("support.faq.mock.a4"),
+      updatedAt: date,
+    },
+  ];
+}
