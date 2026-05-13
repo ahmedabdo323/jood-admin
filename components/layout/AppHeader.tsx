@@ -15,7 +15,7 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   GlobalOutlined,
-  UserOutlined,
+  SettingOutlined,
   LogoutOutlined,
   QuestionCircleOutlined,
   SyncOutlined,
@@ -141,9 +141,10 @@ export function AppHeader({ collapsed, onToggle }: AppHeaderProps) {
           menu={{
             items: [
               {
-                key: "profile",
-                icon: <UserOutlined />,
-                label: t("common.profile"),
+                key: "change-password",
+                icon: <SettingOutlined />,
+                label: t("common.changePassword"),
+                onClick: () => router.push("/change-password"),
               },
               { type: "divider" },
               {
