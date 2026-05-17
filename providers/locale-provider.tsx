@@ -71,6 +71,18 @@ const translations: Record<Locale, Record<string, string>> = {
     "changePassword.success": "Password updated successfully",
     "changePassword.mismatch": "Passwords do not match",
 
+    "login.welcome": "Welcome to",
+    "login.systemName": "Electronic Donations Management System",
+    "login.associationName": "New Test Store",
+    "login.emailPlaceholder": "Email",
+    "login.passwordPlaceholder": "Password",
+    "login.submit": "Login",
+    "login.forgotPassword": "Request password",
+    "login.success": "Logged in successfully",
+    "login.copyright": "All rights reserved",
+    "login.emailInvalid": "Please enter a valid email",
+    "login.fieldRequired": "This field is required",
+
     "notifications.title": "Notifications",
     "notifications.all": "All notifications",
     "notifications.mock.inquiryTitle":
@@ -1469,6 +1481,18 @@ const translations: Record<Locale, Record<string, string>> = {
     "changePassword.submit": "تغيير كلمة المرور",
     "changePassword.success": "تم تحديث كلمة المرور بنجاح",
     "changePassword.mismatch": "كلمتا المرور غير متطابقتين",
+
+    "login.welcome": "مرحبا بك في",
+    "login.systemName": "نظام إدارة التبرعات الإلكترونية",
+    "login.associationName": "متجر جديد تجريبي",
+    "login.emailPlaceholder": "البريد الإلكتروني",
+    "login.passwordPlaceholder": "كلمة المرور",
+    "login.submit": "تسجيل الدخول",
+    "login.forgotPassword": "اطلب كلمة المرور",
+    "login.success": "تم تسجيل الدخول بنجاح",
+    "login.copyright": "جميع الحقوق محفوظة",
+    "login.emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
+    "login.fieldRequired": "هذا الحقل مطلوب",
 
     "notifications.title": "التنبيهات",
     "notifications.all": "جميع التنبيهات",

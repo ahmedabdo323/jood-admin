@@ -309,6 +309,7 @@ export function AppHeader({ collapsed, onToggle }: AppHeaderProps) {
                 icon: <LogoutOutlined />,
                 label: t("common.logout"),
                 danger: true,
+                onClick: () => router.push("/login?logout=true"),
               },
             ],
           }}

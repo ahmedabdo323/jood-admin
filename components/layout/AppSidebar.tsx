@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
-import { ConfigProvider, Layout, Menu, Typography } from "antd";
+import { ConfigProvider, Layout, Menu } from "antd";
 import {
   DashboardOutlined,
   BankOutlined,
@@ -30,7 +31,6 @@ import {
 import { useLocale } from "@/providers/locale-provider";
 
 const { Sider } = Layout;
-const { Text } = Typography;
 
 interface AppSidebarProps {
   collapsed: boolean;
@@ -439,19 +439,22 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            borderBottom: "1px solid var(--jood-sidebar-border, #f0f0f0)",
           }}
         >
-          <Text
-            strong
+          <Image
+            src="/images/jood-logo.svg"
+            alt="Jood"
+            width={160}
+            height={48}
+            priority
             style={{
-              fontSize: collapsed ? 16 : 20,
-              color: "var(--jood-sidebar-accent, #13b8bc)",
-              transition: "all 0.2s",
+              width: "auto",
+              height: collapsed ? 28 : 40,
+              maxWidth: collapsed ? 56 : 160,
+              objectFit: "contain",
+              transition: "height 0.2s, max-width 0.2s",
             }}
-          >
-            {collapsed ? "J" : t("layout.appName")}
-          </Text>
+          />
         </div>
         <Menu
           className="jood-sidebar-menu "
