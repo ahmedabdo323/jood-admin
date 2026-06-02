@@ -166,7 +166,7 @@ export function AppHeader({ collapsed, onToggle }: AppHeaderProps) {
   return (
     <Header
       style={{
-        background: "var(--jood-sidebar-bg, #ffffff)",
+        background: "var(--jood-sidebar-bg, #0f172a)",
 
         padding: "0 24px",
         display: "flex",

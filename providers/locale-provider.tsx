@@ -199,7 +199,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "association.profile.themeTab.sidebarBody":
       "Saved in the browser and applied to the menu background, text, and accent (selected items and logo).",
     "association.profile.themeTab.presetDefault": "Default",
-    "association.profile.themeTab.presetDark": "Dark",
+    "association.profile.themeTab.presetLight": "Light",
     "association.profile.themeTab.presetBlue": "Blue",
     "association.profile.themeTab.sidebarBackground": "Background",
     "association.profile.themeTab.sidebarAccent": "Accent",
@@ -1608,7 +1608,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "association.profile.themeTab.sidebarBody":
       "تُحفظ في المتصفح وتُطبّق على خلفية القائمة، لون النص، ولون التمييز (العناصر المحددة والشعار).",
     "association.profile.themeTab.presetDefault": "افتراضي",
-    "association.profile.themeTab.presetDark": "داكن",
+    "association.profile.themeTab.presetLight": "فاتح",
     "association.profile.themeTab.presetBlue": "أزرق",
     "association.profile.themeTab.sidebarBackground": "الخلفية",
     "association.profile.themeTab.sidebarAccent": "تمييز",

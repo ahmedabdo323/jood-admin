@@ -28,17 +28,17 @@ const SIDEBAR_PRESETS: {
   {
     labelKey: "association.profile.themeTab.presetDefault",
     patch: {
-      sidebarBackground: "#ffffff",
-      sidebarAccent: "#13b8bc",
-      sidebarText: "rgba(0, 0, 0, 0.88)",
-    },
-  },
-  {
-    labelKey: "association.profile.themeTab.presetDark",
-    patch: {
       sidebarBackground: "#0f172a",
       sidebarAccent: "#2dd4bf",
       sidebarText: "#e2e8f0",
+    },
+  },
+  {
+    labelKey: "association.profile.themeTab.presetLight",
+    patch: {
+      sidebarBackground: "#ffffff",
+      sidebarAccent: "#13b8bc",
+      sidebarText: "rgba(0, 0, 0, 0.88)",
     },
   },
   {

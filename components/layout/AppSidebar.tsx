@@ -422,8 +422,8 @@ export function AppSidebar({ collapsed, onCollapse }: AppSidebarProps) {
         trigger={null}
         width={240}
         style={{
-          background: "var(--jood-sidebar-bg, #ffffff)",
-          borderInlineEnd: "1px solid var(--jood-sidebar-border, #f0f0f0)",
+          background: "var(--jood-sidebar-bg, #0f172a)",
+          borderInlineEnd: "1px solid var(--jood-sidebar-border, #1e293b)",
           overflow: "auto",
           height: "100vh",
           position: "fixed",

@@ -5,10 +5,10 @@
   --jood-website-primary: #13b8bc;
   --jood-website-secondary: #0f172a;
   --jood-website-accent: #166534;
-  --jood-sidebar-bg: #ffffff;
-  --jood-sidebar-accent: #13b8bc;
-  --jood-sidebar-text: rgba(0, 0, 0, 0.88);
-  --jood-sidebar-border: #f0f0f0;
+  --jood-sidebar-bg: #0f172a;
+  --jood-sidebar-accent: #2dd4bf;
+  --jood-sidebar-text: #e2e8f0;
+  --jood-sidebar-border: color-mix(in srgb, #e2e8f0 12%, #0f172a);
 }
 
 body {
